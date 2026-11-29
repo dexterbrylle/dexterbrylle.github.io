@@ -24,7 +24,7 @@ const appStore = project.data.links.find((link) => new URL(link.href).hostname =
           <h1>{project.data.title}</h1>
         </div>
         <p class="lede">{project.data.description}</p>
-        <p class="meta-line"><span>{project.data.status.toLowerCase()}</span><span>{project.data.tags.join(" · ")}</span></p>
+        <p class="meta-line"><span>{project.data.status.toLowerCase()}</span><span>{project.data.tags.join(", ")}</span></p>
         <div class="link-row">
           {project.data.links.map((link) => <a href={link.href} rel="noreferrer">{link.label.toLowerCase()} <Arrow dir="out" /></a>)}
         </div>

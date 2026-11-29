@@ -11,7 +11,7 @@ const iso = (date: Date) => date.toISOString().slice(0, 10);
       <div class="entry-main">
         <a class="entry-title" href={`/notes/${slug(post)}/`} style={`view-transition-name: note-${slug(post)}`}>{post.data.title}</a>
         <p class="entry-desc">{post.data.description}</p>
-        {showTags && <p class="entry-tags">{post.data.tags.join(" · ")}</p>}
+        {showTags && <p class="entry-tags">{post.data.tags.join(", ")}</p>}
       </div>
       <time class="date" datetime={post.data.pubDate.toISOString()}>{iso(post.data.pubDate)}</time>
     </li>

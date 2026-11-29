@@ -11,15 +11,15 @@ export async function rasterizeOg(dir) {
     @font-face { font-family: Geist; src: url(data:font/woff2;base64,${sans.toString('base64')}) format('woff2'); font-weight: 100 900; }
     @font-face { font-family: 'Geist Mono'; src: url(data:font/woff2;base64,${mono.toString('base64')}) format('woff2'); font-weight: 100 900; }
     * { box-sizing: border-box; } html, body { margin: 0; width: 1200px; height: 630px; }
-    body { background: #f5f2ea; color: #1f1f28; font-family: Geist; }
+    body { background: #ffffff; color: #16161d; font-family: Geist; }
     svg { display: block; width: 1200px; height: 630px; }
     .card { height: 630px; padding: 42px 72px; display: flex; flex-direction: column; }
     header { display: flex; gap: 18px; align-items: center; font-size: 24px; font-weight: 600; }
     .tile { background: #ffe278; border-radius: 6px; padding: 0 10px; font-size: 38px; letter-spacing: -1.2px; }
-    .content { flex: 1; display: flex; flex-direction: column; justify-content: center; border-block: 1px solid #d6d2c7; margin-block: 30px; padding-block: 20px; }
-    .label, footer { font: 20px 'Geist Mono'; color: #54546d; }
+    .content { flex: 1; display: flex; flex-direction: column; justify-content: center; border-block: 1px solid #e2e2e8; margin-block: 30px; padding-block: 20px; }
+    .label, footer { font: 20px 'Geist Mono'; color: #595968; }
     h1 { margin: 14px 0 18px; font-size: 60px; line-height: 1.08; font-weight: 600; letter-spacing: -1.8px; }
-    p { margin: 0; font-size: 26px; line-height: 1.4; color: #54546d; }
+    p { margin: 0; font-size: 26px; line-height: 1.4; color: #595968; }
     footer { display: flex; justify-content: space-between; }
   `;
   const browser = await chromium.launch(process.env.MERMAID_BROWSER_CHANNEL ? { channel: process.env.MERMAID_BROWSER_CHANNEL } : {});
@@ -43,7 +43,7 @@ export async function rasterizeOg(dir) {
           const doc = new DOMParser().parseFromString(html, 'text/html');
           return { title: doc.querySelector('h1').textContent, description: doc.querySelector('meta[name="description"]').content };
         }, html);
-        await render('<div class="card"><header><span class="tile">dbm.</span>Dexter Brylle</header><div class="content"><span class="label"></span><h1></h1><p></p></div><footer><span>notes · building · profile</span><span>dexterbrylle.com</span></footer></div>');
+        await render('<div class="card"><header><span class="tile">dbm.</span>Dexter Brylle</header><div class="content"><span class="label"></span><h1></h1><p></p></div><footer><span>notes, building, profile</span><span>dexterbrylle.com</span></footer></div>');
         await page.evaluate(({ data, section }) => {
           document.querySelector('.label').textContent = section === 'notes' ? 'notes / working notebook' : 'building / personal projects';
           document.querySelector('h1').textContent = data.title;

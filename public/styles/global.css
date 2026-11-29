@@ -8,18 +8,18 @@
 
 :root,
 :root[data-theme="light"] {
-  --bg: #f5f2ea;
-  --surface: #ece8de;
-  --ink: #1f1f28;
-  --text: #2a2a37;
-  --muted: #54546d;
-  --line: #d6d2c7;
-  --dot: rgb(31 31 40 / 0.14);
+  --bg: #ffffff;
+  --surface: #f4f4f6;
+  --ink: #16161d;
+  --text: #272730;
+  --muted: #595968;
+  --line: #e2e2e8;
+  --dot: rgb(22 22 29 / 0.14);
   --accent: #ffe278;
-  --on-accent: #1f1f28;
-  --focus: #1f1f28;
-  --underline: rgb(31 31 40 / 0.3);
-  --selection: #e2d6c4;
+  --on-accent: #16161d;
+  --focus: #16161d;
+  --underline: rgb(22 22 29 / 0.28);
+  --selection: #fff0b3;
   color-scheme: light;
 }
 
@@ -205,7 +205,6 @@ a:not(.card-media):not(.site-mark):hover {
   background-position: center top;
 }
 .band-inner { padding-block: clamp(44px, 7vw, 84px) clamp(40px, 5.5vw, 68px); }
-.kicker { font-family: var(--mono); font-size: 0.765rem; color: var(--muted); margin-bottom: 16px; }
 .display {
   max-width: 19ch;
   font-size: clamp(2.1rem, 5.2vw, 3.5rem);
@@ -403,7 +402,7 @@ a:not(.card-media):not(.site-mark):hover {
   max-width: none;
   width: min(100%, calc(var(--diagram-width, 100%) + 34px));
   padding: 16px; overflow: auto;
-  border: 1px solid var(--line); border-radius: 8px; background: #faf8f3;
+  border: 1px solid var(--line); border-radius: 8px; background: #fafafa;
 }
 .prose .diagram svg { display: block; width: var(--diagram-width, auto); max-width: none; height: auto; margin: auto; }
 .prose .diagram svg text { font-family: inherit !important; }

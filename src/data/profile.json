@@ -2,7 +2,7 @@
   "title": "Profile",
   "description": "Dexter Brylle Matos is a software and security engineer working in site reliability, observability, multi-cloud infrastructure, and secure releases.",
   "headline": "Software and security engineer in site reliability.",
-  "summary": "Over 13 years in backend software and infrastructure. I focus on observability, release safety, and keeping on-call quiet.",
+  "summary": "Over 13 years in backend software and infrastructure. I focus on observability, release safety, and fewer on-call pages.",
   "facts": [
     { "label": "now", "value": "SRE, banking and finance" },
     { "label": "clouds", "value": "GCP, Azure, AWS" },

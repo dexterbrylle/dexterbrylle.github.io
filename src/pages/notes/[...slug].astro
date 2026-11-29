@@ -40,7 +40,7 @@ const link = (entry: typeof post) => `/notes/${entry.id.replace(/\.md$/, "")}/`;
           <time datetime={post.data.pubDate.toISOString()}>{iso(post.data.pubDate)}</time>
           <span>by <a href="/about/">{site.name}</a></span>
           <span>{minutes} min read</span>
-          <span>{post.data.tags.join(" · ")}</span>
+          <span>{post.data.tags.join(", ")}</span>
         </p>
       </header>
     </div>

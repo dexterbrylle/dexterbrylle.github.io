@@ -4,7 +4,6 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import NoteList from "../components/NoteList.astro";
 import ProjectList from "../components/ProjectList.astro";
 import ContactLinks from "../components/ContactLinks.astro";
-import Arrow from "../components/Arrow.astro";
 import { site, home } from "../data/site.json";
 
 const allPosts = (await getCollection("blog", ({ data }) => !data.unlisted)).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
@@ -14,7 +13,6 @@ const projects = (await getCollection("projects")).sort((a, b) => a.data.order -
 <BaseLayout title={home.title} description={home.description}>
   <section class="band" aria-labelledby="hero-title">
     <div class="wrap band-inner">
-      <p class="kicker">{home.heroKicker}</p>
       <h1 id="hero-title" class="display">{home.headline}</h1>
     </div>
   </section>
@@ -27,11 +25,11 @@ const projects = (await getCollection("projects")).sort((a, b) => a.data.order -
       </div>
       <div class="row-body measure intro">
         <p>{home.intro}</p>
-        <p>{home.quietLine}</p>
+        <p>{home.preferenceLine}</p>
         <p class="availability">{home.availability}</p>
         <div class="link-row">
-          <a class="strong" href="/about/">profile <Arrow /></a>
-          <a href="/notes/">notes <Arrow /></a>
+          <a class="strong" href="/about/">profile</a>
+          <a href="/notes/">notes</a>
           <a href={`mailto:${site.email}`}>{site.email}</a>
         </div>
       </div>
@@ -43,7 +41,7 @@ const projects = (await getCollection("projects")).sort((a, b) => a.data.order -
         <div class="cards">
           <ProjectList projects={projects} />
         </div>
-        <a class="more-link" href="/building/">all projects <Arrow /></a>
+        <a class="more-link" href="/building/">all projects</a>
       </div>
     </section>
 
@@ -51,7 +49,7 @@ const projects = (await getCollection("projects")).sort((a, b) => a.data.order -
       <h2 class="row-label" id="notes-title"><span class="ink">{home.notesLabel}</span><span>{allPosts.length} entries</span></h2>
       <div class="row-body measure-wide">
         <NoteList posts={posts} />
-        <a class="more-link" href="/notes/">{home.allNotesLabel.toLowerCase()} <Arrow /></a>
+        <a class="more-link" href="/notes/">{home.allNotesLabel.toLowerCase()}</a>
       </div>
     </section>
 
