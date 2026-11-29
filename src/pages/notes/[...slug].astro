@@ -59,9 +59,9 @@ const link = (entry: typeof post) => `/notes/${entry.id.replace(/\.md$/, "")}/`;
       <article class="row-body">
         <div class="prose"><Content /></div>
         <nav class="article-end" aria-label="More notes">
-          {older ? <a href={link(older)}><span class="mono">← older</span><span class="ink">{older.data.title}</span></a> : <span></span>}
+          {older ? <a href={link(older)}><span class="mono"><Arrow dir="left" /> older</span><span class="ink">{older.data.title}</span></a> : <span></span>}
           {newer
-            ? <a href={link(newer)}><span class="mono">newer →</span><span class="ink">{newer.data.title}</span></a>
+            ? <a href={link(newer)}><span class="mono">newer <Arrow /></span><span class="ink">{newer.data.title}</span></a>
             : <a href={`mailto:${site.email}?subject=${encodeURIComponent(`Re: ${post.data.title}`)}`}><span class="mono">reply by email</span><span class="ink">{site.email}</span></a>}
         </nav>
       </article>

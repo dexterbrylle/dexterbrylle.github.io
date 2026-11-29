@@ -1,8 +1,8 @@
 {
   "title": "Profile",
-  "description": "Dexter Brylle Matos is a software and security engineer working in site reliability: observability, multi-cloud infrastructure, and secure releases, with 13+ years of experience.",
-  "headline": "Software and security engineer, working in site reliability.",
-  "summary": "13+ years across backend software and infrastructure. I make production systems observable, releases safer, and on-call quieter.",
+  "description": "Dexter Brylle Matos is a software and security engineer working in site reliability, observability, multi-cloud infrastructure, and secure releases.",
+  "headline": "Software and security engineer in site reliability.",
+  "summary": "Over 13 years in backend software and infrastructure. I focus on observability, release safety, and keeping on-call quiet.",
   "facts": [
     { "label": "now", "value": "SRE, banking and finance" },
     { "label": "clouds", "value": "GCP, Azure, AWS" },
@@ -14,19 +14,19 @@
       "when": "now",
       "role": "Site Reliability Engineer",
       "where": "Banking and finance",
-      "detail": "Observability as code with Dynatrace Monaco, AI-assisted release verification, Terraform across GCP, Azure, and AWS. Security liaison for production releases."
+      "detail": "I manage observability as code with Dynatrace Monaco, build AI-assisted release verification tools, and provision infrastructure with Terraform across GCP, Azure, and AWS. I also act as security liaison for production releases."
     },
     {
       "when": "before",
       "role": "Technical Lead, Senior Backend Engineer",
       "where": "Consumer fitness apps",
-      "detail": "Cut production incidents by 95%, moved deploys to Blue-Green, and ran SAST/DAST scanning."
+      "detail": "Cut production incidents by 95%, moved deployments to blue-green, and ran SAST and DAST scanning."
     },
     {
       "when": "earlier",
       "role": "Full-stack and backend engineer",
       "where": "Startups and global enterprises",
-      "detail": "Architecture changes, full-stack applications, internal tools and automation."
+      "detail": "Built full-stack applications, internal tools, and automation across startup and enterprise teams."
     }
   ],
   "tools": [

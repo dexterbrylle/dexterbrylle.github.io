@@ -1,9 +1,7 @@
 /* Motion — Hairline
-   Focal moment: on the home page, the highlighter runs the field-note loop once,
-   design → build → observe, and stays on "observe".
    Continuity: page-to-page view transitions. The header holds still, the nav highlighter
    slides to the new section, and a note title carries from the list into the article.
-   Feedback: links fill with the highlighter on hover; the More menu drops in.
+   Feedback: links fill with the highlighter on hover; the mobile nav popover fades in.
    Content is visible by default; nothing waits on motion. */
 
 @media (prefers-reduced-motion: no-preference) {
@@ -25,28 +23,26 @@
   @keyframes marker-in { from { clip-path: inset(0 100% 0 0); } }
   @keyframes marker-out { to { clip-path: inset(0 0 0 100%); } }
 
-  /* Focal: the loop runs once. Each node is lit in turn; "observe" keeps the light. */
-  .field-note .node:not(.dashed) { animation: node-pass 520ms var(--ease) both; animation-delay: calc(450ms + var(--i, 0) * 340ms); }
-  .field-note .node.on { animation-name: node-land; }
-  .field-note .node.dashed { animation: refine-in 420ms var(--ease) both; animation-delay: 1.6s; }
-  @keyframes node-pass {
-    0%, 100% { background: var(--bg); color: var(--ink); }
-    35%, 65% { background: var(--accent); color: var(--on-accent); }
+  /* Mobile menu popover entry/exit. */
+  .site-header:not(.is-wide) .site-menu[popover] {
+    opacity: 0;
+    translate: 0 -4px;
+    transition: opacity 160ms var(--ease), translate 160ms var(--ease), display 160ms var(--ease), overlay 160ms var(--ease);
+    transition-behavior: allow-discrete;
   }
-  @keyframes node-land {
-    from { background: var(--bg); color: var(--ink); clip-path: inset(0 0 0 0); }
-    to { background: var(--accent); color: var(--on-accent); }
+  .site-header:not(.is-wide) .site-menu[popover]:popover-open {
+    opacity: 1;
+    translate: 0 0;
   }
-  @keyframes refine-in { from { border-color: transparent; color: var(--muted); } }
-
-  /* Feedback: the menu drops in from under its toggle. */
-  .more-menu[open] .more-links { animation: menu-in 180ms var(--ease) both; transform-origin: top right; }
-  @keyframes menu-in { from { opacity: 0; transform: translateY(-4px) scale(0.98); } }
+  @starting-style {
+    .site-header:not(.is-wide) .site-menu[popover]:popover-open {
+      opacity: 0;
+      translate: 0 -4px;
+    }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  /* Keep state legible without movement: highlights and colors change instantly,
-     page changes swap without animation, and the loop shows its final state. */
   *, *::before, *::after {
     animation: none !important;
     transition-property: none !important;

@@ -6,11 +6,14 @@ import { notes, site } from "../../data/site.json";
 const posts = (await getCollection("blog", ({ data }) => !data.unlisted)).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 const years = [...new Set(posts.map((post) => post.data.pubDate.getUTCFullYear()))];
 ---
-<BaseLayout title={`Software, Systems & Security Notes | ${site.name}`} description={notes.description}>
+<BaseLayout title={`Notes | ${site.name}`} description={notes.description}>
   <div class="wrap">
-    <header class="page-head">
-      <h1>{notes.title}</h1>
-      <p>{notes.description}</p>
+    <header class="row page-head">
+      <div class="row-label">{notes.title.toLowerCase()}</div>
+      <div class="row-body measure">
+        <h1>{notes.title}</h1>
+        <p>{notes.description}</p>
+      </div>
     </header>
     {years.map((year) => {
       const group = posts.filter((post) => post.data.pubDate.getUTCFullYear() === year);
@@ -21,6 +24,11 @@ const years = [...new Set(posts.map((post) => post.data.pubDate.getUTCFullYear()
         </section>
       );
     })}
-    <p class="more-link"><a href="/rss.xml">subscribe to notes via RSS</a></p>
+    <section class="row" aria-label="RSS feed">
+      <div class="row-label">feed</div>
+      <div class="row-body measure">
+        <p><a href="/rss.xml">Subscribe via RSS</a></p>
+      </div>
+    </section>
   </div>
 </BaseLayout>

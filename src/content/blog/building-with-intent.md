@@ -1,18 +1,13 @@
 ---
-title: "Building with Intent"
-seoTitle: "Building with Intent: Small, focused software"
-description: "On the value of small, focused tools built for specific problems."
+title: "Building with intent"
+seoTitle: "Building with intent: Small tools built for one job"
+description: "Why I prefer small tools built for one job."
 pubDate: 2026-05-09
 tags: ["software", "philosophy"]
 ---
 
-There's a difference between software that exists and software that solves.
+Most software grows until it tries to handle every possible use case. Features pile up, settings menus expand, and simple tasks end up needing a manual.
 
-The first category is everywhere: bloated, feature-creeped, trying to be everything
-to everyone. It accumulates options and switches and configuration screens until
-using it requires reading documentation.
+I prefer tools that solve one problem and stop there. When a tool has a narrow scope, you can open it and figure out how it works in a minute without reading docs first.
 
-The second is rarer. Small. Focused. It does one thing well. You understand it
-immediately because there is nothing to misunderstand.
-
-I try to build the second kind.
+That is the bar I aim for in the apps and scripts I build.

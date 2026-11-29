@@ -6,20 +6,23 @@ import Arrow from "../../components/Arrow.astro";
 import { building, site } from "../../data/site.json";
 const projects = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
 ---
-<BaseLayout title={`Personal iOS apps: Fillo & Eave | ${site.name}`} description="Explore Dexter Brylle's personal iOS apps: Fillo, a car expense tracker, and Eave, notes and checklists for the iPhone Lock Screen.">
+<BaseLayout title={`Building: Fillo and Eave | ${site.name}`} description="Personal iOS apps by Dexter Brylle: Fillo for car expenses and Eave for Lock Screen notes.">
   <div class="wrap">
-    <header class="page-head">
-      <h1>{building.title}</h1>
-      <p>{building.description}</p>
+    <header class="row page-head">
+      <div class="row-label">{building.title.toLowerCase()}</div>
+      <div class="row-body measure">
+        <h1>{building.title}</h1>
+        <p>{building.description}</p>
+      </div>
     </header>
     <section class="row" aria-labelledby="apps-title">
       <h2 class="row-label" id="apps-title"><span class="ink">apps</span><span>{projects.length} live</span></h2>
-      <div class="row-body cards two"><ProjectList projects={projects} showLinks /></div>
+      <div class="row-body cards"><ProjectList projects={projects} showLinks /></div>
     </section>
     <section class="row" aria-labelledby="elsewhere-title">
-      <h2 class="row-label" id="elsewhere-title"><span class="ink">elsewhere</span></h2>
+      <h2 class="row-label" id="elsewhere-title"><span class="ink">code</span></h2>
       <div class="row-body measure">
-        <p>More experiments and code live on GitHub.</p>
+        <p>Other scripts and experiments are on GitHub.</p>
         <div class="link-row"><a href="https://github.com/dexterbrylle" rel="noreferrer">github.com/dexterbrylle <Arrow dir="out" /></a></div>
       </div>
     </section>

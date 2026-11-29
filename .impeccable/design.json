@@ -1,0 +1,7 @@
+{
+  "name": "Minimal writing",
+  "reference": "html-doc minimal theme",
+  "colors": { "ground": "#fafaf9", "surface": "#f5f5f4", "ink": "#1c1917", "muted": "#706963", "accent": "#2563eb", "accentHover": "#1d4ed8", "line": "#d6d3d1" },
+  "typography": { "body": "SF Pro Rounded, ui-rounded, system-ui, sans-serif", "code": "IBM Plex Mono, ui-monospace, monospace", "baseSize": "15px", "lineHeight": 1.65 },
+  "layout": { "maxWidth": "1000px", "contentsWidth": "208px", "articleGap": "48px", "mobileBreakpoint": "760px" }
+}

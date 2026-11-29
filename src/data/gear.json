@@ -5,7 +5,7 @@
   "emptyState": {
     "kicker": "Route awaiting chart",
     "title": "No equipment listed yet.",
-    "description": "The physical tools behind the work \u2014 the hardware, peripherals, and setups I actually reach for \u2014 will be charted here. Entries appear as the inventory is documented.",
+    "description": "The hardware and peripherals I use every day. Entries will be added here as I document them.",
     "onward": {
       "label": "See the tools I work with",
       "href": "/about/"

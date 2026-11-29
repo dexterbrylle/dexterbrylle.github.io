@@ -10,19 +10,19 @@ const items = z.array(z.object({
   status: z.enum(["unknown", "operational", "degraded", "outage"]),
 })).parse(homelab.items);
 ---
-<BaseLayout title={`${homelab.title}: Infrastructure experiments | ${site.name}`} description={homelab.description} noindex={items.length === 0}>
+<BaseLayout title={`${homelab.title} | ${site.name}`} description={homelab.description} noindex={items.length === 0}>
   <div class="wrap">
-    <header class="page-head">
-      <h1>{homelab.title}</h1>
-      <p>{homelab.summary}</p>
+    <header class="row page-head">
+      <div class="row-label">{homelab.title.toLowerCase()}</div>
+      <div class="row-body measure">
+        <h1>{homelab.title}</h1>
+        <p>{homelab.summary}</p>
+      </div>
     </header>
     <section class="row" aria-labelledby="setup-title">
       <h2 class="row-label" id="setup-title"><span class="ink">setup</span><span>{homelab.tools.join(" · ")}</span></h2>
       <div class="row-body measure">
-        <div class="loop"><div class="loop-line">
-          {homelab.flow.map((step, i) => <>{i > 0 && <span class="sep"><Arrow /></span>}<span class="node">{step}</span></>)}
-        </div></div>
-        <p class="muted spaced">{homelab.telemetry.label}: {homelab.telemetry.state.toLowerCase()}. {homelab.telemetry.description}</p>
+        <p class="muted">{homelab.telemetry.label}: {homelab.telemetry.state.toLowerCase()}. {homelab.telemetry.description}</p>
       </div>
     </section>
     <section class="row" aria-labelledby="inventory-title">

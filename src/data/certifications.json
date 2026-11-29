@@ -5,7 +5,7 @@
   "emptyState": {
     "kicker": "Route awaiting chart",
     "title": "No credentials listed yet.",
-    "description": "A place for verified credentials — certifications, courses, and assessments, each with its issuing body and date. Entries appear here as they are documented.",
+    "description": "Certifications, courses, and assessments with their issuing body and date. Entries will be added here as I document them.",
     "onward": { "label": "See the experience behind them", "href": "/about/" }
   },
   "items": []

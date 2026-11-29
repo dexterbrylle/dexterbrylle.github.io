@@ -26,7 +26,7 @@ const {
   title = site.name,
   description = site.statement,
   image = `${origin}/og-image.png`,
-  imageAlt = "Dexter Brylle. I keep systems reliable, and build the tools around them.",
+  imageAlt = "Dexter Brylle. I keep systems reliable and build small tools on the side.",
   modifiedTime, keywords, wordCount, breadcrumbs, application,
   type = "website",
   publishedTime,
@@ -39,7 +39,6 @@ const imageUrl = new URL(image, origin).href;
 const canonical = new URL(pathname, origin).href;
 const active = (path: string) => path === "/" ? pathname === path : pathname.startsWith(path);
 const primaryNav = nav.filter((item) => item.primary && item.path !== "/");
-const moreNav = nav.filter((item) => !item.primary);
 const personId = `${origin}/#person`;
 const graph = {
   "@context": "https://schema.org",
@@ -105,7 +104,8 @@ const graph = {
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={imageUrl} />
     <meta name="twitter:image:alt" content={imageAlt} />
-    <link rel="alternate" type="application/rss+xml" title="Dexter Brylle’s notes" href="/rss.xml" />
+    <link rel="alternate" type="application/rss+xml" title="Dexter Brylle's notes" href="/rss.xml" />
+    <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#f5f2ea" />
     <link rel="icon" href="/favicon.svg" />
     <link rel="preload" href="/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
@@ -128,19 +128,31 @@ const graph = {
     <a class="skip-link" href="#main">{labels.skip}</a>
     <div class="wrap">
       <header class="site-header">
-        <a class="site-mark" href="/"><span class="logo-mark" aria-hidden="true">dbm.</span><span>{site.name}</span></a>
-        <nav class="site-nav" aria-label={labels.navigation}>
-          {primaryNav.map((item) => <a class="nav-primary" href={item.path} aria-current={active(item.path) ? "page" : undefined}>{active(item.path) && <span class="nav-marker" aria-hidden="true"></span>}{item.label.toLowerCase()}</a>)}
-          <details class:list={["more-menu", { "menu-only": moreNav.length === 0 }]} data-active={moreNav.some((item) => active(item.path)) || undefined}>
-            <summary><span class="nav-extra-label">more</span><span class="nav-menu-label">menu</span> <span class="menu-sign" aria-hidden="true">+</span></summary>
-            <div class="more-links">
-              <span class="nav-all">
-                {primaryNav.map((item) => <a href={item.path} aria-current={active(item.path) ? "page" : undefined}>{item.label.toLowerCase()}</a>)}
-              </span>
-              {moreNav.map((item) => <a href={item.path} aria-current={active(item.path) ? "page" : undefined}>{item.label.toLowerCase()}</a>)}
-            </div>
-          </details>
-        </nav>
+        <div class="header-inner">
+          <a class="site-mark" href="/"><span class="logo-mark" aria-hidden="true">dbm.</span><span>{site.name}</span></a>
+          <nav class="site-nav" aria-label={labels.navigation}>
+            <button
+              class="menu-button"
+              type="button"
+              popovertarget="site-menu"
+              popovertargetaction="toggle"
+              aria-controls="site-menu"
+            >
+              <span>menu</span>
+              <span class="menu-sign" aria-hidden="true">+</span>
+            </button>
+            <ul id="site-menu" class="site-menu" popover="auto">
+              {primaryNav.map((item) => (
+                <li>
+                  <a href={item.path} aria-current={active(item.path) ? "page" : undefined}>
+                    {active(item.path) && <span class="nav-marker" aria-hidden="true"></span>}
+                    {item.label.toLowerCase()}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
       </header>
     </div>
     <main id="main" tabindex="-1">
@@ -160,7 +172,6 @@ const graph = {
       const root = document.documentElement;
       const preference = matchMedia("(prefers-color-scheme: dark)");
       const buttons = document.querySelectorAll<HTMLButtonElement>(".theme-switch button");
-      const menus = document.querySelectorAll<HTMLDetailsElement>(".more-menu");
       const apply = (mode: string) => {
         const dark = mode === "dark" || (mode === "system" && preference.matches);
         root.dataset.theme = dark ? "dark" : "light";
@@ -179,17 +190,49 @@ const graph = {
         });
       }
       preference.addEventListener("change", () => { if ((root.dataset.themeMode || "system") === "system") apply("system"); });
-      document.addEventListener("click", (event) => {
-        for (const menu of menus) if (event.target instanceof Node && !menu.contains(event.target)) menu.open = false;
-      });
-      document.addEventListener("keydown", (event) => {
-        if (event.key !== "Escape") return;
-        for (const menu of menus) {
-          if (!menu.open) continue;
-          menu.open = false;
-          if (event.target instanceof Node && menu.contains(event.target)) menu.querySelector("summary")?.focus();
+
+      // Responsive navbar: inline when the row fits, native popover when it does not.
+      const header = document.querySelector<HTMLElement>(".site-header");
+      const inner = header?.querySelector<HTMLElement>(".header-inner");
+      const menu = document.getElementById("site-menu");
+      const trigger = header?.querySelector<HTMLButtonElement>(".menu-button");
+      const hasPopover = Object.hasOwn(HTMLElement.prototype, "popover");
+      if (header && inner && menu && trigger) {
+        let lastWidth = 0;
+        const syncNav = (force = false) => {
+          const width = inner.clientWidth;
+          if (!force && !header.classList.contains("is-wide") && width <= lastWidth) return;
+          lastWidth = width;
+          const wasOpen = hasPopover ? menu.matches(":popover-open") : menu.classList.contains("is-open");
+          header.classList.add("is-measuring", "is-wide");
+          menu.removeAttribute("popover");
+          const wide = inner.scrollWidth <= inner.clientWidth;
+          header.classList.toggle("is-wide", wide);
+          if (!wide) {
+            if (hasPopover) {
+              menu.setAttribute("popover", "auto");
+              if (wasOpen) menu.showPopover();
+            } else {
+              menu.classList.toggle("is-open", wasOpen);
+            }
+          } else {
+            menu.classList.remove("is-open");
+          }
+          requestAnimationFrame(() => header.classList.remove("is-measuring"));
+        };
+        if (!hasPopover) {
+          trigger.setAttribute("aria-expanded", "false");
+          trigger.addEventListener("click", () => {
+            const open = menu.classList.toggle("is-open");
+            trigger.setAttribute("aria-expanded", String(open));
+          });
         }
-      });
+        const ro = new ResizeObserver(() => syncNav());
+        ro.observe(inner);
+        ro.observe(menu);
+        document.fonts?.ready.then(() => syncNav(true));
+        syncNav(true);
+      }
     </script>
   </body>
 </html>

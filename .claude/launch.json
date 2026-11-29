@@ -1,0 +1,55 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "site-preview",
+      "runtimeExecutable": "/Users/cod3x/.nvm/versions/node/v24.13.0/bin/npx",
+      "runtimeArgs": [
+        "astro",
+        "preview",
+        "--port",
+        "4321"
+      ],
+      "port": 4321,
+      "env": {
+        "PATH": "/Users/cod3x/.nvm/versions/node/v24.13.0/bin:/usr/bin:/bin"
+      }
+    },
+    {
+      "name": "hero-ascii-preview",
+      "runtimeExecutable": "/Users/cod3x/.nvm/versions/node/v24.13.0/bin/node",
+      "runtimeArgs": [
+        "/Volumes/Codex/Projects/dexterbrylle.com/.worktrees/hero-ascii/node_modules/astro/bin/astro.mjs",
+        "preview",
+        "--root",
+        "/Volumes/Codex/Projects/dexterbrylle.com/.worktrees/hero-ascii",
+        "--port",
+        "4322",
+        "--host",
+        "127.0.0.1"
+      ],
+      "port": 4322,
+      "env": {
+        "PATH": "/Users/cod3x/.nvm/versions/node/v24.13.0/bin:/usr/bin:/bin"
+      }
+    },
+    {
+      "name": "main-preview",
+      "runtimeExecutable": "/Users/cod3x/.nvm/versions/node/v24.13.0/bin/node",
+      "runtimeArgs": [
+        "/Volumes/Codex/Projects/dexterbrylle.com/.worktrees/main/node_modules/astro/bin/astro.mjs",
+        "preview",
+        "--root",
+        "/Volumes/Codex/Projects/dexterbrylle.com/.worktrees/main",
+        "--port",
+        "4323",
+        "--host",
+        "127.0.0.1"
+      ],
+      "port": 4323,
+      "env": {
+        "PATH": "/Users/cod3x/.nvm/versions/node/v24.13.0/bin:/usr/bin:/bin"
+      }
+    }
+  ]
+}

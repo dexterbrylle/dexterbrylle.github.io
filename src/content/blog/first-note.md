@@ -1,13 +1,11 @@
 ---
-title: "First Note"
-seoTitle: "First Note: A software and systems notebook"
-description: "A short marker for the beginning of this notebook."
+title: "First note"
+seoTitle: "First note: Software and systems notebook"
+description: "Starting a notebook for software, systems, and security notes."
 pubDate: 2026-05-07
 tags: ["personal", "software"]
 ---
 
-This site is a small place for notes on software, systems, security, and the
-practical work of building things.
+I use this site to keep notes on software, infrastructure, security, and projects I build.
 
-The format is intentionally simple: Markdown files, dates, tags, and a quiet
-reading surface.
+Every post is a plain Markdown file with a date and a few tags.

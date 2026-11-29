@@ -1,18 +1,18 @@
 ---
-title: "Visualizing System Architecture with Mermaid"
-description: "A demonstration of Mermaid diagrams for technical documentation—flowcharts, sequence diagrams, and entity relationships rendered at build time."
+title: "Visualizing system architecture with Mermaid"
+description: "Embedding flowcharts, sequence diagrams, and entity relationships in Markdown with Mermaid rendered at build time."
 pubDate: 2026-05-08
 tags: ["tools", "documentation", "diagrams"]
 unlisted: true
 ---
 
-Sometimes explaining a system is easier with a diagram. I've started using Mermaid to embed diagrams directly in Markdown—no external tools, no image exports, just code that renders.
+Sometimes a diagram explains a system faster than prose. I use Mermaid to write diagrams directly in Markdown so they render at build time without external drawing tools or exported PNGs.
 
-Here's how it works on this site.
+Here is how it works on this site.
 
 ## Flowcharts
 
-A simple deployment flow:
+A basic deployment flow:
 
 ```mermaid
 flowchart TD
@@ -25,9 +25,9 @@ flowchart TD
     G --> A
 ```
 
-## Sequence Diagrams
+## Sequence diagrams
 
-How a request flows through the stack:
+How a request moves through the stack:
 
 ```mermaid
 sequenceDiagram
@@ -44,7 +44,7 @@ sequenceDiagram
     C-->>U: Cached Response
 ```
 
-## Entity Relationships
+## Entity relationships
 
 A simplified data model:
 
@@ -62,15 +62,13 @@ erDiagram
     }
 ```
 
-## Why This Matters
+## Why diagrams as code
 
-Diagrams that live as code have advantages:
+Keeping diagrams in Markdown has practical benefits:
 
-- **Version controlled** – changes tracked in git
-- **Diffable** – pull requests show what changed in a diagram
-- **Editable** – no proprietary tools needed
-- **Accessible** – renders as SVG with selectable text
+- **Version controlled.** Changes live in git alongside the text.
+- **Diffable.** Pull requests show exactly what changed in a diagram.
+- **Plain text.** Any editor works, with no proprietary file format.
+- **Selectable text.** Each diagram renders as an inline SVG.
 
-Since this site uses Astro with `rehype-mermaid`, the diagrams render at build time. No JavaScript runs in the browser to draw them. The SVGs are static assets, same as the HTML.
-
-This post itself is the proof of concept.
+Because this site uses Astro with `rehype-mermaid`, the diagrams render during the build and ship as static SVGs with no client-side JavaScript.

@@ -5,13 +5,11 @@ import NoteList from "../components/NoteList.astro";
 import ProjectList from "../components/ProjectList.astro";
 import ContactLinks from "../components/ContactLinks.astro";
 import Arrow from "../components/Arrow.astro";
-import homelab from "../data/homelab.json";
 import { site, home } from "../data/site.json";
 
 const allPosts = (await getCollection("blog", ({ data }) => !data.unlisted)).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 const posts = allPosts.slice(0, 4);
-const projects = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order).slice(0, 2);
-const note = home.fieldNote;
+const projects = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
 ---
 <BaseLayout title={home.title} description={home.description}>
   <section class="band" aria-labelledby="hero-title">
@@ -22,59 +20,30 @@ const note = home.fieldNote;
   </section>
 
   <div class="wrap">
-    <section class="triad" aria-label="About Dexter Brylle">
-      <div class="identity">
-        <span class="name">{site.name}</span>
-        <span>{home.identityLine}</span>
+    <section class="row" aria-label="About Dexter Brylle">
+      <div class="row-label">
+        <span class="ink">{site.name}</span>
         <span>{home.location}</span>
       </div>
-      <div class="intro">
+      <div class="row-body measure intro">
         <p>{home.intro}</p>
-        <p class="quiet">{home.quietLine}</p>
+        <p>{home.quietLine}</p>
         <p class="availability">{home.availability}</p>
         <div class="link-row">
-          <a class="strong" href="#work">selected work <Arrow dir="down" /></a>
-          <a href="/notes/">read my notes <Arrow /></a>
-          <a href="/about/">profile <Arrow /></a>
+          <a class="strong" href="/about/">profile <Arrow /></a>
+          <a href="/notes/">notes <Arrow /></a>
+          <a href={`mailto:${site.email}`}>{site.email}</a>
         </div>
       </div>
-      <figure class="field-note">
-        <figcaption>{note.label}</figcaption>
-        <blockquote>{note.quote}</blockquote>
-        <div class="loop" role="img" aria-label="Design, build, observe, refine, then back to design.">
-          <div class="loop-line">
-            {note.loop.map((step, i) => <>
-              {i > 0 && <span class="sep"><Arrow /></span>}
-              <span class:list={["node", { on: i === note.observeIndex }]} style={`--i: ${i}`}>{step}</span>
-            </>)}
-          </div>
-          <div class="loop-line">
-            <span class="sep cycle"><Arrow dir="cycle" /></span>
-            <span class="node dashed" style={`--i: ${note.loop.length}`}>{note.refine}</span>
-            <span class="sep"><Arrow dir="left" /> {note.refineNote}</span>
-          </div>
-        </div>
-      </figure>
     </section>
 
     <section class="row" id="work" aria-labelledby="work-title">
       <h2 class="row-label" id="work-title"><span class="ink">{home.buildingLabel}</span><span>{home.buildingNote}</span></h2>
-      <div class="row-body cards">
-        <ProjectList projects={projects} />
-        <article class="card">
-          <a class="card-media workbench" href="/homelab/" tabindex="-1" aria-hidden="true">
-            <span class="muted">the workbench</span>
-            <span class="loop-line">
-              {homelab.flow.map((step, i) => <>{i > 0 && <span class="muted"><Arrow /></span>}<span class="node">{step}</span></>)}
-            </span>
-            <span class="muted">{homelab.tools.join(" · ")}</span>
-          </a>
-          <div class="card-head">
-            <a class="card-title" href="/homelab/">{homelab.title}</a>
-            <span class="card-meta">{homelab.cardLabel}</span>
-          </div>
-          <p>{homelab.summary}</p>
-        </article>
+      <div class="row-body">
+        <div class="cards">
+          <ProjectList projects={projects} />
+        </div>
+        <a class="more-link" href="/building/">all projects <Arrow /></a>
       </div>
     </section>
 
@@ -92,7 +61,3 @@ const note = home.fieldNote;
     </section>
   </div>
 </BaseLayout>
-
-<script>
-  import "../scripts/hero-grid";
-</script>

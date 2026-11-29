@@ -1,0 +1,29 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "geist",
+        "createdAt": "2026-11-16T18:07:07.653Z",
+        "reason": "Design choice: user picked the Home v2 canvas, set in Geist, and asked to port it; manuelmoreale.dev reference uses Geist"
+      },
+      {
+        "rule": "overused-font",
+        "value": "geist mono",
+        "createdAt": "2026-11-16T18:07:07.673Z",
+        "reason": "Design choice: Geist Mono is the label/code face of the user-approved Home v2 design"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "public/styles/global.css"
+        ],
+        "createdAt": "2026-11-16T18:07:07.692Z",
+        "reason": "False positive: .prose blockquote uses a 2px ink rule with no card fill, a standard typographic blockquote"
+      }
+    ]
+  }
+}

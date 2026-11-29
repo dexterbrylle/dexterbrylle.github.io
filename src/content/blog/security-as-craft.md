@@ -1,14 +1,11 @@
 ---
-title: "Security as Craft"
-seoTitle: "Security as Craft: Defaults, ownership and review"
-description: "A working note on treating security as part of engineering practice."
+title: "Security as craft"
+seoTitle: "Security as craft: Defaults, ownership, and review"
+description: "Treating security as part of everyday engineering work."
 pubDate: 2026-05-06
 tags: ["security", "engineering"]
 ---
 
-Security works best when it is part of the build habit, not an inspection at
-the end. Good defaults, small surfaces, clear ownership, and routine review do
-more than dramatic last-minute hardening.
+Security holds up better when you build it into daily engineering habits instead of waiting for a pre-release audit. Sensible defaults, minimal exposed endpoints, clear ownership, and regular code reviews catch more issues than last-minute hardening.
 
-The goal is not to make systems ornate. The goal is to make them understandable
-enough that mistakes are easier to see.
+Simple systems are easier to secure because mistakes stand out faster when everyone on the team can follow how the system works.

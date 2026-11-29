@@ -1,28 +1,20 @@
 {
   "title": "Homelab",
-  "kicker": "Lab status",
-  "description": "Dexter Brylle's infrastructure experiments with Proxmox and Tailscale. Service inventory is empty and live telemetry is not connected yet.",
-  "summary": "Infrastructure experiments, useful automation, and lessons from running things.",
-  "cardLabel": "03 / infrastructure",
-  "flow": [
-    "host",
-    "services",
-    "observe"
-  ],
+  "description": "Self-hosted infrastructure experiments on Proxmox and Tailscale. Service inventory and live status checks are not published yet.",
+  "summary": "Self-hosted infrastructure experiments on Proxmox and Tailscale.",
   "tools": [
     "proxmox",
     "tailscale"
   ],
   "telemetry": {
     "label": "Live telemetry",
-    "state": "Coming soon",
-    "description": "Live status is not connected. No health claims are shown."
+    "state": "Not connected",
+    "description": "Live status checks are not connected yet."
   },
   "inventoryTitle": "Inventory",
   "emptyState": {
-    "kicker": "Route awaiting chart",
     "title": "No services listed yet.",
-    "description": "The lab's services and their health will be charted here — what runs, and whether it is operational. The inventory appears as the lab is documented.",
+    "description": "I have not published the service list or connected live status checks yet. I will add them here once the setup is documented.",
     "onward": {
       "label": "See the profile",
       "href": "/about/"

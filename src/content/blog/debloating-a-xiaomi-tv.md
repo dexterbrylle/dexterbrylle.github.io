@@ -1,91 +1,66 @@
 ---
-title: "The TV That Talked Too Much"
+title: "The TV that talked too much"
 seoTitle: "Xiaomi Mi TV P1: Reducing ads and telemetry with ADB"
-description: "A working note on reducing ads and telemetry on a Xiaomi Mi TV P1 with ADB, including the mistakes I made along the way."
+description: "Reducing ads and telemetry on a Xiaomi Mi TV P1 with ADB, including the mistakes I made along the way."
 pubDate: 2026-11-05
 tags: ["security", "privacy", "hardware"]
 ---
 
-Our living room TV became slow. Each press on the remote felt like a question
-that the TV had to think about.
+Our living room TV had gotten slow. Every press on the remote lagged for a beat before anything moved.
 
-The TV is a Xiaomi Mi TV P1, 55 inches, on Android TV 10. The last security
-patch is from August 2022. It plays cartoons on the YouTube Kids profile and
-NBA highlights on mine. Both had become slow to load.
+It is a 55-inch Xiaomi Mi TV P1 running Android TV 10, with its last security patch from August 2022. We use it for cartoons on the YouTube Kids profile and NBA highlights on mine. Both had become slow to open.
 
-One night I took two photos of the **About** screen and gave them to Claude
-Code. I said: remove the bloat and the tracking. This note tells what we did,
-what went wrong, and what I learned.
+One night I took two photos of the About screen, handed them to Claude Code, and asked it to remove the bloat and tracking. Here is what we changed, where I messed up, and what worked.
 
 ## Find the TV on the network
 
-The photos gave the model number, `MITV-MOOQ2`. The router gave the rest. The
-TV was on the local network with the name `mitv`, and port 5555 was open.
-Network debugging was already on. I did not have to press a button on the
-remote.
+The photos gave me the model number, `MITV-MOOQ2`, and my router showed the rest. The TV was on the local network as `mitv` with port 5555 already open. Network debugging was already enabled, so I did not need to touch the remote.
 
-The first `adb connect` failed with `No route to host`. In my case, the
-terminal lacked macOS **Local Network** permission. The same command worked
-from a terminal that had permission.
+The first `adb connect` failed with `No route to host` because my terminal did not have macOS Local Network permission. Running the same command from a terminal that had permission worked.
 
 ```sh
 adb connect <tv-ip>:5555
 adb devices -l
 ```
 
-If debugging is off on your TV, do these steps with the remote:
+If debugging is off on your TV, turn it on with the remote:
 
 1. Go to **Settings > Device Preferences > About**.
-2. Select **Build** and push OK seven times.
+2. Select **Build** and press OK seven times.
 3. Go back to **Device Preferences > Developer options**.
-4. Set **USB debugging** to on.
-5. Go to **Settings > Network & Internet** and select your network to see the IP address.
+4. Turn on **USB debugging**.
+5. Go to **Settings > Network & Internet** and select your network to find the IP address.
 
 ## Measure before you remove
 
-The TV has 1.8 GB of memory. When I started, only about 390 MB was free. One
-app used 218 MB: **Mi TV+**, a set of free channels with ads. Xiaomi's
-**PatchWall** launcher used 48 MB more, and I did not use it at all.
+The TV has 1.8 GB of memory, and only about 390 MB was free when I started. Mi TV+, a free ad-supported channel app, used 218 MB on its own. Xiaomi's PatchWall launcher used another 48 MB, and I never open it.
 
-One more process was busy. `com.miui.tv.analytics` ran a service with the name
-`DataCollectorService`. Its name suggested it was collecting data, though the
-name alone did not tell me what it collected.
+Another process was also active. `com.miui.tv.analytics` ran a service called `DataCollectorService`. The name alone did not prove what it sent, but it was not something I wanted running.
 
 ## My first mistake
 
-The first plan was simple: disable the apps. I disabled 14 of them and
-restarted the TV. All 14 came back. This firmware sets disabled apps back to
-"enabled" early in the boot, before any app starts.
+My first plan was to disable the apps. I disabled 14 packages and rebooted the TV. All 14 came right back. This firmware re-enables disabled packages early during boot before any apps start.
 
-So we changed the method. `pm uninstall -k --user 0` removes an app for the
-user. For an app installed in the system image, the APK can remain there.
-That change stayed after a restart.
+So I switched to `pm uninstall -k --user 0`, which removes an app for the current user while leaving the APK in the system image. That survived a reboot.
 
-Then I wrote down my rules, and the first rule was: **disable, never
-uninstall.** We put all the apps back. Twelve came back with no problem. Two
-did not. Xiaomi copies its user-manual apps from `/system/customer-app` to
-`/data/app` at first setup. The uninstall deleted the copy in `/data/app`. A
-reinstall from the system image failed with a signature error. A factory reset
-may restore them, but I have not tried it.
+After that, I decided to stick to disabling packages and never uninstalling them. I reinstalled the 14 packages. Twelve restored cleanly, and two failed. Xiaomi copies its user-manual apps from `/system/customer-app` to `/data/app` during initial setup. Uninstalling them deleted the copies in `/data/app`, and reinstalling from the system image failed with a signature error. A factory reset might bring them back, though I have not tried.
 
-The two manuals are not important. The lesson is. Before you remove a
-"system" app, find where its APK lives. Some preinstalled apps are not system
-apps.
+Losing the two manual apps does not matter, but the lesson does. Before removing a "system" app, check where its APK actually lives. Some preinstalled apps are not in the system partition.
 
 ## The rules
 
-After that night, I wrote the rules first, and the work followed them:
+After that mistake, I wrote down a short list of rules before touching anything else:
 
-- Save the package list, each setting you change, and the undo commands before you change anything.
-- Disable. Do not uninstall.
-- Do not touch the active launcher, Play Services, the keyboard, the input services, or the live-TV apps.
-- Do not touch an app that you cannot identify.
-- Install apps only from their official GitHub releases.
-- Do not root the TV. Do not flash it. Do not sign in for me.
+- Save the full package list, every setting I change, and the undo commands first.
+- Disable packages instead of uninstalling them.
+- Leave the active launcher, Play Services, keyboard, input services, and live-TV apps alone.
+- Skip any package I cannot identify.
+- Install new apps only from their official GitHub releases.
+- Do not root the TV, flash it, or sign in through automated commands.
 
 ## The cleanup
 
-We disabled 19 apps in four groups:
+We disabled 19 apps across four groups:
 
 | Group | Apps |
 |---|---|
@@ -99,9 +74,7 @@ adb shell pm disable-user --user 0 com.miui.tv.analytics
 adb shell pm enable com.miui.tv.analytics   # undo
 ```
 
-We also changed the animation and DNS settings. The animation scales went from 1.0 to 0.5, so
-menus feel faster. Private DNS went to `dns.adguard-dns.com`, so the whole TV
-uses a DNS server that blocks known ad and tracking hosts.
+I also cut the animation scales from 1.0 to 0.5 so menus respond faster, and set Private DNS to `dns.adguard-dns.com` to block known ad and tracking domains across the TV.
 
 ```sh
 adb shell settings put global window_animation_scale 0.5
@@ -111,22 +84,15 @@ adb shell settings put global private_dns_mode hostname
 adb shell settings put global private_dns_specifier dns.adguard-dns.com
 ```
 
-After the cleanup, free memory went from about 390 MB to about 1.05 GB. The
-home screen opens quickly again. The HDMI inputs and YouTube work.
+After the cleanup, free memory jumped from about 390 MB to about 1.05 GB. The home screen opens quickly again, and both HDMI inputs and YouTube work normally.
 
 ## Look inside the apps
 
-Disabling the analytics app did not answer my real question: is Xiaomi still
-collecting data? To answer it, we pulled the APKs of the Xiaomi apps that were
-still on and searched their code for known telemetry libraries and hosts.
+Disabling the analytics package did not tell me whether Xiaomi was still collecting data. To check, we pulled the APKs for the remaining Xiaomi apps and searched them for known telemetry libraries and hostnames.
 
-Four apps had Xiaomi's **OneTrack** or **MiStat** library inside, with hosts
-such as `tracking.intl.miui.com` and `data.mistat.intl.xiaomi.com`. Those apps
-went into the "tracking inside" group above. The core service, `mitv.service`,
-also reads a MiStat device ID. I cannot disable it without risk to the TV.
+Four apps bundled Xiaomi's OneTrack or MiStat libraries, referencing hosts like `tracking.intl.miui.com` and `data.mistat.intl.xiaomi.com`. Those four went into the disabled list above. The core service, `mitv.service`, also reads a MiStat device ID, but I cannot disable it without risking basic TV functions.
 
-So we added a second layer. I asked AdGuard's resolver for each host that we
-found:
+To cover what I could not disable, I checked each hostname against AdGuard's DNS resolver:
 
 ```sh
 dig +short @94.140.14.14 tracking.intl.miui.com      # 0.0.0.0
@@ -134,37 +100,24 @@ dig +short @94.140.14.14 data.mistat.intl.xiaomi.com # 0.0.0.0
 dig +short @94.140.14.14 api.ad.xiaomi.com           # 0.0.0.0
 ```
 
-At the time I checked, the resolver returned `0.0.0.0` for those hosts. It did
-not block the update and configuration hosts I checked. DNS filtering is not a
-guarantee that every tracking request is blocked.
+When I tested, AdGuard returned `0.0.0.0` for those tracking hosts, though it did not block the update and configuration hosts I checked. DNS filtering cuts down tracking, but it does not guarantee every request is blocked.
 
-At the end, I read the open connections on the TV. Each one went to Google,
-Spotify or the AdGuard DNS server. I saw no connection to Xiaomi in that
-snapshot, though it cannot prove the TV never contacts Xiaomi.
+At the end, I checked the active network connections on the TV. Every open socket pointed to Google, Spotify, or AdGuard DNS. I saw no Xiaomi connections in that snapshot, though a single snapshot cannot prove the TV never calls home.
 
 ## What is not fixed
 
-This work has limits, and I want to be honest about them.
+- **Each restart undoes the cleanup.** The firmware re-enables disabled apps on boot. After a reboot, I run a local `./debloat.sh apply` script from my Mac (not included here). Regular Android apps cannot disable other packages without elevated privileges.
+- **No more firmware updates.** I disabled the update service. The last patch was in 2022, so I am fine with that trade.
+- **The core service still runs.** DNS blocks the tracking hosts I tested, but I cannot safely disable `mitv.service`.
 
-- **Each restart undoes the cleanup.** The firmware enables the apps again at boot. After a restart, I run my local `./debloat.sh apply` script from my Mac; it is not included in this post. Ordinary apps cannot disable other apps without elevated privileges.
-- **No more firmware updates.** I disabled the update service. The firmware is from 2022, so I accept this trade.
-- **The core service still runs.** DNS blocks the tracking hosts I tested, but I cannot safely disable the service.
+## One small addition
 
-## One small gift
-
-We installed [TV Bro](https://github.com/truefedex/tv-bro), an open-source
-browser for Android TV. We took the small build from the official GitHub
-release and compared its SHA-256 with the digest on the release page before
-the install.
+I installed [TV Bro](https://github.com/truefedex/tv-bro), an open-source browser for Android TV. I downloaded the small build from the official GitHub release and verified its SHA-256 checksum against the release page before installing it.
 
 ## What I learned
 
-A slow device is often a busy device. Most of the busy work was not for me.
+The TV was slow because background apps and trackers were using most of its memory.
 
-Measure first. Write the undo before the change. Expect the firmware to have
-its own opinion. When you work with an assistant, write your rules down early.
-I wrote mine after the first mistake. I will write them before the next one.
+Next time I do this, I will measure memory first, write the undo commands before changing anything, and check whether the firmware resets disabled packages on reboot. I will also give the AI assistant my guardrails before running the first command instead of after the first mistake.
 
-The last test was the first video on my YouTube home screen: Heat at Lakers,
-full game highlights. It started with no wait. The TV did not ask any
-questions.
+For the final test, I opened the first video on my YouTube home screen, Heat at Lakers highlights. It started right away.
