@@ -6,6 +6,6 @@ pubDate: 2026-05-06
 tags: ["security", "engineering"]
 ---
 
-Security holds up better when you build it into daily engineering habits instead of waiting for a pre-release audit. Sensible defaults, minimal exposed endpoints, clear ownership, and regular code reviews catch more issues than last-minute hardening.
+I would rather fix security problems during normal work than in an audit the week before a release. Safe defaults, fewer open endpoints, a named owner for each service, and code review catch more than a last-minute hardening pass.
 
-Simple systems are easier to secure because mistakes stand out faster when everyone on the team can follow how the system works.
+Simple systems are easier to secure. If everyone on the team can follow how a system works, a mistake in it is easier to spot.
