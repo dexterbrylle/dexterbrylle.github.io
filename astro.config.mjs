@@ -3,8 +3,6 @@ import sitemap from "@astrojs/sitemap";
 import { readdirSync, readFileSync } from "node:fs";
 import { modifiedDate } from "./src/lib/content-dates.mjs";
 import { rasterizeOg } from "./scripts/rasterize-og.mjs";
-import rehypeMermaid from "rehype-mermaid";
-import { unified } from "@astrojs/markdown-remark";
 import homelab from "./src/data/homelab.json" with { type: "json" };
 import { hairlineLight, hairlineDark } from "./src/lib/shiki-themes.mjs";
 
@@ -13,51 +11,6 @@ const notesDir = new URL("./src/content/blog/", import.meta.url);
 const unlistedNotes = readdirSync(notesDir)
   .filter((file) => file.endsWith(".md") && /^unlisted:\s*true\s*$/m.test(readFileSync(new URL(file, notesDir), "utf8").split("---")[1] ?? ""))
   .map((file) => `/notes/${file.replace(/\.md$/, "")}/`);
-
-// Preserve the SVG's natural dimensions so wider panels never shrink its labels.
-function rehypeMermaidPanels() {
-  const isMermaid = (node) =>
-    node?.type === "element" &&
-    node.tagName === "svg" &&
-    String(node.properties?.id ?? "").startsWith("mermaid-");
-  const natural = (node) => {
-    const style = String(node.properties?.style ?? "");
-    const match = style.match(/max-width:\s*([\d.]+)px/);
-    return match ? parseFloat(match[1]) : null;
-  };
-  return (tree) => {
-    const walk = (parent) => {
-      for (let i = 0; i < parent.children.length; i++) {
-        const node = parent.children[i];
-        if (!node || node.type !== "element") continue;
-        if (isMermaid(node)) {
-          const width = natural(node);
-          if (width) {
-            node.properties.width = width;
-            node.properties.style = String(node.properties.style ?? "").replace(
-              /max-width:\s*[\d.]+px;?/, "",
-            );
-          }
-          parent.children[i] = {
-            type: "element",
-            tagName: "div",
-            properties: {
-              class: "diagram",
-              ...(width ? { style: `--diagram-width: ${width}px` } : {}),
-              tabIndex: 0,
-              role: "region",
-              ariaLabel: "Diagram",
-            },
-            children: [node],
-          };
-        } else if (node.children) {
-          walk(node);
-        }
-      }
-    };
-    walk(tree);
-  };
-}
 
 const routeSources = new Map([
   ["/", ["src/pages/index.astro", "src/data/site.json", "src/content/blog", "src/content/projects"]],
@@ -89,40 +42,10 @@ export default defineConfig({
   // Keep v6 whitespace handling between inline elements (v7 defaults to "jsx").
   compressHTML: true,
   markdown: {
-    // Keep the unified pipeline so rehype-mermaid and the panel plugin still run.
-    processor: unified(),
-    syntaxHighlight: {
-      type: "shiki",
-      excludeLangs: ["mermaid"],
-    },
+    syntaxHighlight: "shiki",
     shikiConfig: {
       themes: { light: hairlineLight, dark: hairlineDark },
       defaultColor: false,
     },
-    rehypePlugins: [
-      [rehypeMermaid, {
-        css: new URL("./public/styles/fonts.css", import.meta.url),
-        ...(process.env.MERMAID_BROWSER_CHANNEL ? { launchOptions: { channel: process.env.MERMAID_BROWSER_CHANNEL } } : {}),
-        mermaidConfig: {
-          fontFamily: "Geist, sans-serif",
-          theme: "base",
-          themeVariables: {
-            primaryColor: "#FFFFFF",
-            primaryTextColor: "#16161D",
-            primaryBorderColor: "#16161D",
-            lineColor: "#595968",
-            secondaryColor: "#F4F4F6",
-            tertiaryColor: "#FAFAFA",
-            background: "#FAFAFA",
-            mainBkg: "#FFFFFF",
-            secondBkg: "#F4F4F6",
-            textColor: "#16161D",
-            fontFamily: "Geist, sans-serif",
-          },
-        },
-        strategy: "inline-svg",
-      }],
-      rehypeMermaidPanels,
-    ],
   },
 });

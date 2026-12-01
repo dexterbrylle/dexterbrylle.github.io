@@ -398,22 +398,6 @@ a:not(.card-media):not(.site-mark):hover {
 }
 .prose .astro-code code { font-family: inherit; }
 
-.prose > .diagram {
-  max-width: none;
-  width: min(100%, calc(var(--diagram-width, 100%) + 34px));
-  padding: 16px; overflow: auto;
-  border: 1px solid var(--line); border-radius: 8px; background: #fafafa;
-}
-.prose .diagram svg { display: block; width: var(--diagram-width, auto); max-width: none; height: auto; margin: auto; }
-.prose .diagram svg text { font-family: inherit !important; }
-:root[data-theme="dark"] .prose > .diagram { background: #2a2a37; }
-:root[data-theme="dark"] .prose .diagram svg { filter: invert(0.9) hue-rotate(180deg); }
-@media (min-width: 761px) {
-  .prose > .diagram {
-    width: min(calc(var(--diagram-width, 100%) + 34px), calc(100% + max(0px, (100vw - 1120px) / 2 - 24px)));
-  }
-}
-
 /* ---------- footer ---------- */
 .site-footer {
   display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;

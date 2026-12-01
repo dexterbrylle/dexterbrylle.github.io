@@ -6,7 +6,7 @@ import { chromium } from 'playwright';
 const base = process.env.VERIFY_URL || 'http://127.0.0.1:4321';
 const output = process.env.VERIFY_OUTPUT || '/tmp/dexter-chart-qa';
 const site = JSON.parse(await readFile(new URL('../src/data/site.json', import.meta.url)));
-const routes = [...site.nav.map(({ path }) => path), '/notes/mermaid-diagrams/', '/notes/building-with-intent/', '/notes/first-note/', '/notes/security-as-craft/'];
+const routes = [...site.nav.map(({ path }) => path), '/notes/debloating-a-xiaomi-tv/', '/notes/building-with-intent/', '/notes/first-note/', '/notes/security-as-craft/'];
 await mkdir(output, { recursive: true });
 const browser = await chromium.launch();
 const report = [];
@@ -32,7 +32,6 @@ try {
         scripts: [...document.scripts].filter((script) => script.type !== 'application/ld+json').length,
         graph: JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent)['@graph'],
         font: document.fonts.check('500 16px Archivo'),
-        svgs: document.querySelectorAll('.prose .diagram > svg').length,
         links: [...document.querySelectorAll('a[href^="/"]')].map((a) => a.getAttribute('href')),
         active: [...document.querySelectorAll('nav a[aria-current]')].filter((a) => a.checkVisibility()).map((a) => a.textContent.trim()),
       }));
@@ -45,7 +44,6 @@ try {
       for (const href of new Set(facts.links)) {
         await access(resolve('dist', `.${href.split('#')[0]}`, 'index.html'));
       }
-      if (route === '/notes/mermaid-diagrams/') assert.equal(facts.svgs, 3, 'three inline Mermaid diagrams');
       if (route.startsWith('/notes/') && route !== '/notes/') {
         const article = facts.graph.find((node) => node['@type'] === 'Article');
         assert.ok(article.datePublished, 'article publish date');
@@ -54,7 +52,7 @@ try {
       const name = route === '/' ? 'home' : route.replaceAll('/', '-').replace(/^-|-$/g, '');
       await page.screenshot({ path: `${output}/${name}-${width}-viewport.png` });
       await page.screenshot({ path: `${output}/${name}-${width}-full.png`, fullPage: true });
-      report.push({ route, width, title: facts.title, overflow: facts.overflow, svgCount: facts.svgs, active: facts.active });
+      report.push({ route, width, title: facts.title, overflow: facts.overflow, active: facts.active });
     }
     if (width === 390) {
       await page.goto(base);
@@ -80,7 +78,7 @@ try {
     await context.close();
   }
   const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
-  await page.goto(`${base}/notes/mermaid-diagrams/`);
+  await page.goto(`${base}/notes/debloating-a-xiaomi-tv/`);
   const supportsScroll = await page.evaluate(() => CSS.supports('animation-timeline: scroll()'));
   if (supportsScroll) {
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
@@ -91,7 +89,7 @@ try {
   assert.equal(await page.evaluate(() => document.getAnimations().length), 0, 'reduced motion disables animations');
   for (const width of [320, 700, 768, 1024]) {
     await page.setViewportSize({ width, height: 900 });
-    for (const route of ['/', '/stack/', '/notes/mermaid-diagrams/']) {
+    for (const route of ['/', '/stack/', '/notes/debloating-a-xiaomi-tv/']) {
       await page.goto(`${base}${route}`);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, `${width} ${route}`);
     }
@@ -100,8 +98,8 @@ try {
   for (const route of routes) assert.ok(sitemap.includes(`https://${site.site.domain}${route}`), `sitemap ${route}`);
   assert.equal(sitemap.includes('/blog/'), false);
   assert.deepEqual(failures, [], 'no browser errors or failed resources');
-  await writeFile(`${output}/report.json`, JSON.stringify({ pages: report, browserErrors: failures, checks: ['internal links', 'canonical / OG / Article', 'inline SVG', 'zero client JS', 'Archivo', 'keyboard menu / skip link', 'legacy redirects', 'reading progress', 'reduced motion', '320 / 700 / 768 / 1024 widths', 'sitemap'] }, null, 2));
-  console.log(`PASS: ${report.length} page/viewport checks, links, metadata, diagrams, keyboard navigation, redirects, motion, sitemap. Screenshots: ${output}`);
+  await writeFile(`${output}/report.json`, JSON.stringify({ pages: report, browserErrors: failures, checks: ['internal links', 'canonical / OG / Article', 'zero client JS', 'Archivo', 'keyboard menu / skip link', 'legacy redirects', 'reading progress', 'reduced motion', '320 / 700 / 768 / 1024 widths', 'sitemap'] }, null, 2));
+  console.log(`PASS: ${report.length} page/viewport checks, links, metadata, keyboard navigation, redirects, motion, sitemap. Screenshots: ${output}`);
 } finally {
   await browser.close();
 }

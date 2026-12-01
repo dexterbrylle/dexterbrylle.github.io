@@ -107,7 +107,6 @@ try {
         h1: document.querySelectorAll('h1').length,
         headings: [...document.querySelectorAll('main h1, main h2, main h3, main h4, main h5, main h6')].map((node) => Number(node.tagName.slice(1))),
         images: [...document.images].every((image) => image.hasAttribute('alt') && image.hasAttribute('width') && image.hasAttribute('height') && image.naturalWidth > 0),
-        diagrams: document.querySelectorAll('.prose .diagram > svg').length,
         links: [...document.querySelectorAll('a[href^="/"]')].map((link) => link.getAttribute('href')),
         unnamed: [...document.querySelectorAll('a')].filter((link) => link.getAttribute('aria-hidden') !== 'true' && !(link.getAttribute('aria-label') || link.textContent.replace(/[→←↗↓\s]/g, '') || link.querySelector('img[alt]:not([alt=""])'))).length,
         rss: document.querySelector('link[rel="alternate"][type="application/rss+xml"]')?.getAttribute('href'),
@@ -174,7 +173,6 @@ try {
       assert.equal(new URL(app.installUrl).hostname, 'apps.apple.com');
       assert.ok(await page.locator(`a[href="${app.installUrl}"]`).count());
     }
-    if (route === '/notes/mermaid-diagrams/') assert.equal(facts.diagrams, 3);
     for (const width of [1440, 375]) {
       await page.setViewportSize({ width, height: 900 });
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, `Overflow: ${route} at ${width}`);

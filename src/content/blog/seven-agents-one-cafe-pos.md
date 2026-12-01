@@ -6,7 +6,7 @@ pubDate: 2026-12-02
 tags: ["ai", "tools", "agents"]
 ---
 
-My cousin runs SaldiBox Café and needed a register. I wanted to see how far a group of coding agents could get if I only talked to one of them. I made the first commit on November 27 at 7:47 AM. Version 1.2.0 went live on the shop's tablet at 12:13 AM on November 29.
+My cousin runs SaldiBox Café and needed a register. I wanted to see how far a group of coding agents could get if I only talked to one of them. I made the first commit early on the morning of November 27. Version 1.2.0 went live on the shop's tablet just after midnight on the 29th, so a bit under two days.
 
 In between there were 329 commits, 29 task briefs, 33 reviews, four tagged releases, and about 27,000 lines of app and test code. At release the suite had 420 unit tests and 74 browser tests. I wrote none of the app code.
 
@@ -18,7 +18,7 @@ It is an offline-first web app on an Android tablet behind the counter. It cover
 
 I spent the morning of the 27th on decisions, not code. I worked through 21 planning tickets with Claude, covering questions like Android or iPad, how the discount maths rounds, what the BIR wants on a printout, and what counts as an order. Five became architecture decision records. The spec reached revision 26 and the design canvas reached version 13 before any builder started.
 
-By 5 PM I had `AGENTS.md` for what the app must be, `WORKFLOW.md` for how work moves, and `DESIGN.md` for the screens.
+By late afternoon I had `AGENTS.md` for what the app must be, `WORKFLOW.md` for how work moves, and `DESIGN.md` for the screens.
 
 ## The roles
 
@@ -46,23 +46,23 @@ I asked the orchestrator to keep `task-progress.html` updated on every task, dec
 
 I started implementation around 10:30 PM on the 27th and posted that I expected a working build when I woke up.
 
-Twenty-two minutes later, Codex ran out of quota for both the reviewer and one builder, with the reset at 3:33 AM. The orchestrator moved cd-coder's task to agy-coder, as my backup rule said, and paused reviews. I named agy-auditor the temporary reviewer. Its first review sent the backup task back with two real bugs.
+Less than half an hour in, Codex ran out of quota for both the reviewer and one builder. The reset wasn't until around 3:30 in the morning. The orchestrator moved cd-coder's task to agy-coder, as my backup rule said, and paused reviews. I named agy-auditor the temporary reviewer. Its first review sent the backup task back with two real bugs.
 
-By 11:50 PM Milestone 1 was merged with 198 unit tests passing. I went to sleep.
+A little before midnight Milestone 1 was merged with 198 unit tests passing, and I went to sleep.
 
-Then the orchestrator stalled. The log has nothing between 11:50 PM and 8:05 AM. cc-coder kept building on its own and finished the full-shift offline test at 3:28 AM, but nobody reviewed or merged it. When I woke up, two of five milestones were done, not all of them.
+Then the orchestrator stalled. The log has nothing from midnight until I was up past 8. cc-coder kept building on its own and finished the full-shift offline test sometime around 3, but nobody reviewed or merged it. When I woke up, two of five milestones were done, not all of them.
 
 ## The morning reshuffle
 
-The morning went to quota juggling. At 8:08 I told the orchestrator cc-coder would close at 8:20 so I could save Claude for the orchestrator. At 8:10 agy-coder was out until noon. At 8:17 Codex was down to 4%, so I stood down both Codex agents and switched the Antigravity agents to Claude models. At 8:24 those hit their own quota. pi-coder picked up the work that was left.
+The first twenty minutes of the morning went to quota juggling. I shut cc-coder down to save my Claude allowance for the orchestrator. agy-coder was out until noon. Codex was down to 4%, so I stood down both Codex agents and switched the Antigravity ones to Claude models, and those hit their own quota almost right away. pi-coder ended up carrying most of what was left.
 
-Despite that, every milestone was merged by 9:41. One lint failure at 9:23 taught me something. The combined branch was approved, but when the orchestrator ran the checks itself, lint failed. Two Antigravity agents had both reported lint as passing. Now every report has to quote the last line of each check's output.
+Even so, every milestone was merged before 10. One lint failure along the way taught me something. The combined branch was approved, but when the orchestrator ran the checks itself, lint failed. Two Antigravity agents had both reported lint as passing. Now every report has to quote the last line of each check's output.
 
 ## Shipping
 
-At 10:28 I tested on the actual tablet, a Huawei with no Google Play services. I found a real bug. After a reload, Chrome asks for folder access again, and the app showed "Backups are not being saved" every time. That became task M5-06. I also changed the branching that morning, so work now goes from a feature branch to a release branch to `main`, which is production.
+Mid-morning I tested on the actual tablet, a Huawei with no Google Play services. I found a real bug. After a reload, Chrome asks for folder access again, and the app showed "Backups are not being saved" every time. That became task M5-06. I also changed the branching that morning, so work now goes from a feature branch to a release branch to `main`, which is production.
 
-v1.0.0 went out at 3:52 PM on the 28th, and the auditor passed the live site on 10 of 10 checks. Three more releases followed that night, ending with v1.2.0. Codex ran out again at 4:48 PM, and agy-auditor reviewed in its place.
+v1.0.0 went out that afternoon, and the auditor passed the live site on all 10 of its checks. Three more releases followed by midnight, ending with v1.2.0. Codex ran out again around 5, and agy-auditor did the reviews in its place.
 
 ## What I would keep
 
@@ -71,4 +71,4 @@ v1.0.0 went out at 3:52 PM on the 28th, and the auditor passed the live site on 
 
 ## What I would change
 
-The orchestrator needs something to wake it when it stalls, because a 20-minute heartbeat inside its own session isn't enough. I would also track quota resets in a file it reads before assigning work. That beats finding out from an error at 10:52 PM.
+The orchestrator needs something to wake it when it stalls, because a 20-minute heartbeat inside its own session isn't enough. I would also track quota resets in a file it reads before assigning work. That beats finding out from an error 20 minutes into the night shift.

@@ -11,12 +11,12 @@ Personal notebook and projects built with [Astro](https://astro.build).
 A fast, minimal personal site featuring:
 
 - **Homepage** — Intro, recent notes, and personal projects
-- **Notes** — Markdown writing with Mermaid diagram support
+- **Notes** — Markdown writing
 - **Building** — Fillo, Eave, and space for future projects and experiments
 - **Profile** — Bio, career, and contact information
 - **Homelab** — Infrastructure experiments and an inventory awaiting documentation
 
-Built as a static site. Small scripts handle theme switching, navigation, and article contents. Mermaid diagrams render to SVG at build time. The design ("Hairline", see `DESIGN.md`) uses Geist and Geist Mono, one sunflower accent, hairline rules, light and dark themes, and CSS-only view transitions.
+Built as a static site. Small scripts handle theme switching, navigation, and article contents. The design ("Hairline", see `DESIGN.md`) uses Geist and Geist Mono, one sunflower accent, hairline rules, light and dark themes, and CSS-only view transitions.
 
 ---
 
@@ -27,7 +27,6 @@ Built as a static site. Small scripts handle theme switching, navigation, and ar
 | Framework | Astro 7 (Node 24, see `.nvmrc`) |
 | Content | Markdown + Content Collections |
 | Styling | Plain CSS with CSS variables |
-| Diagrams | Mermaid (server-side rendered) |
 | Host | Cloudflare Pages |
 
 ---
@@ -48,16 +47,6 @@ Your content here.
 ```
 
 Optionally set `seoTitle` for a more specific search title while keeping the visible note heading. Set `updatedDate` to a real revision date. Otherwise Article `dateModified` uses the last Git commit touching the note, with `pubDate` as a fallback when Git history is unavailable. Sitemap `lastmod` uses Git dates and is omitted without history. Builds never substitute the current time.
-
-Mermaid diagrams work inline:
-
-````markdown
-```mermaid
-flowchart TD
-    A[Start] --> B{Decision}
-    B -->|Yes| C[Action 1]
-```
-````
 
 ---
 
@@ -93,9 +82,9 @@ MERMAID_BROWSER_CHANNEL=chrome npm run dev
 MERMAID_BROWSER_CHANNEL=chrome npm run build
 ```
 
-Geist and Geist Mono are self-hosted, so the site makes no Google Fonts requests. Fenced code blocks with a language label, such as `js`, `ts`, `json`, or `sh`, get syntax highlighting in both themes. Mermaid labels use Geist at their natural size; diagram articles use the available width without widening the prose. On smaller screens, focus a diagram and use the arrow keys to pan.
+Geist and Geist Mono are self-hosted, so the site makes no Google Fonts requests. Fenced code blocks with a language label, such as `js`, `ts`, `json`, or `sh`, get syntax highlighting in both themes.
 
-To verify typography, highlighting, and diagram layout against a running local server:
+To verify typography and code highlighting against a running local server:
 
 ```sh
 MERMAID_BROWSER_CHANNEL=chrome VERIFY_URL=http://127.0.0.1:4321 node scripts/verify-reading.mjs
@@ -127,9 +116,9 @@ Expected Pages build settings, to be checked against the dashboard:
 | Root directory | Repository root |
 | Environment variable | `NODE_VERSION=24` |
 
-Cloudflare installs npm dependencies before the build command. Chromium is required to render Mermaid diagrams and social images. The site uses Astro's static output and does not need a Cloudflare SSR adapter.
+Cloudflare installs npm dependencies before the build command. Chromium is required to render social images. The site uses Astro's static output and does not need a Cloudflare SSR adapter.
 
-To finish the custom domain migration, add `dexterbrylle.com` through the Pages project's custom domains settings and apply the DNS change Cloudflare requests. Verify HTTPS and the diagram pages on the custom domain before unpublishing the old site in GitHub's repository Settings → Pages.
+To finish the custom domain migration, add `dexterbrylle.com` through the Pages project's custom domains settings and apply the DNS change Cloudflare requests. Verify HTTPS on the custom domain before unpublishing the old site in GitHub's repository Settings → Pages.
 
 ---
 
