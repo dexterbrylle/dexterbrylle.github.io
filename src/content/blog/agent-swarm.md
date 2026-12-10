@@ -72,6 +72,16 @@ Tonight I used agent-swarm to build [its landing page](https://agent-swarm.dexte
 
 The run was messy. The headless Claude worker wasn't logged in. Pi needed a lock file its sandbox blocked. The spawn budget ran out before a second review. All of that is in the ledger, so I can read the whole run back without scrolling through a chat.
 
+## December 10 update: less ceremony, stricter config
+
+Using the tool every day exposed two rough edges, so I ran agent-swarm on itself again to fix both.
+
+First, starting and collecting a mission took too many commands. `asw init`, `asw bundle lock`, and `asw plan` are now a single `asw start` command that creates the base worktree and pins held-out tests in one step. `asw wait` and `asw complete` are now `asw collect`. `asw finish` prunes the worktrees it created once all four gates pass, and G3's `--allowed-prefix` now accepts exact file paths as well as directory prefixes. There is also a five-task eval suite under `examples/eval/`.
+
+Second, `agentswarm.toml` wasn't enforced everywhere it looked like it was. An audit mission followed by two implementation waves (Claude and Codex writing, DeepSeek on Pi reviewing) closed those gaps: `agent-swarm` now passes the configured `[roles.lead]` model and effort flags when launching the lead CLI, `asw spawn` rejects explicit `--model` values outside the role's config and forwards `role_profile` when resolving harnesses, `WORKER_SPAWNING` records the effective `effort` in the ledger, and `asw doctor` validates `[roles.*]` and `[harnesses]` before a run starts. The suite is now at 730 passing tests.
+
+One thing worth clarifying if you want to try it: you don't need all four CLIs. It works with a single CLI such as Claude Code for isolated worktrees, replay checks, and held-out gates. Add a second CLI such as Codex and you get cross-vendor review.
+
 ## What's next
 
 The orchestrator stall is still the weak spot. G1 catches a dead worker, but nothing wakes a lead that has gone quiet. I also want quota resets in a file the lead reads before it assigns work, so it plans around them.
