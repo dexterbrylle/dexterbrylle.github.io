@@ -14,7 +14,7 @@ I built it with [agent-swarm](/notes/agent-swarm/) over the night of December 13
 
 Tada is a macOS menu bar app written in Rust with `objc2` and AppKit. It shows remaining quota for Claude, Codex and Antigravity, along with the prepaid DeepSeek balance used through Pi.
 
-The menu bar icon draws one small vertical bar per tool for its 5-hour quota, plus a dot for DeepSeek since it has no maximum. Opening the menu shows four gauges. Clicking a gauge unfolds that tool's 5-hour and weekly limits with reset times, and "Show details" opens all of them in place without closing the menu. Each tool has its own color, quota under 15% turns red, and anything used up turns grey until the reset.
+The menu bar icon draws one small vertical bar per tool for its 5-hour quota, plus a dot for DeepSeek since it has no maximum. Opening the menu shows one gauge for each supported tool it finds set up on the Mac (four on mine). Clicking a gauge unfolds that tool's 5-hour and weekly limits with reset times, and "Show details" opens all of them in place without closing the menu. Each tool has its own color, quota under 15% turns red, and anything used up turns grey until the reset.
 
 <img src="/images/projects/tada.webp" alt="Tada in dark mode: the folded four-gauge view, Claude expanded, and all tool details open." width="1200" height="630" style="display:block;width:100%;height:auto">
 

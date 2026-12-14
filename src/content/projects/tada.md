@@ -12,7 +12,7 @@ preview:
 links: []
 ---
 
-Tada is a macOS menu bar app written in Rust with `objc2` and AppKit. It shows remaining 5-hour and weekly quotas for Claude, Codex and Antigravity alongside the prepaid DeepSeek balance used through Pi.
+Tada is a macOS menu bar app written in Rust with `objc2` and AppKit. It shows remaining 5-hour and weekly quotas for Claude, Codex and Antigravity alongside the prepaid DeepSeek balance used through Pi. It only shows the ones it finds set up on your Mac, so you don't need all four.
 
 ## How it reads quotas
 
