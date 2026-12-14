@@ -5,8 +5,9 @@ import ProjectList from "../../components/ProjectList.astro";
 import Arrow from "../../components/Arrow.astro";
 import { building, site } from "../../data/site.json";
 const projects = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
+const live = projects.filter((project) => project.data.status === "Live").length;
 ---
-<BaseLayout title={`Building: Fillo and Eave | ${site.name}`} description="Personal iOS apps by Dexter Brylle: Fillo for car expenses and Eave for Lock Screen notes.">
+<BaseLayout title={`Building: apps and tools | ${site.name}`} description="Apps and tools by Dexter Brylle: Fillo and Eave for iPhone, agent-swarm for coding agents, and Tada for AI quotas in the macOS menu bar.">
   <div class="wrap">
     <header class="row page-head">
       <div class="row-label">{building.title.toLowerCase()}</div>
@@ -16,7 +17,7 @@ const projects = (await getCollection("projects")).sort((a, b) => a.data.order -
       </div>
     </header>
     <section class="row" aria-labelledby="apps-title">
-      <h2 class="row-label" id="apps-title"><span class="ink">apps</span><span>{projects.length} live</span></h2>
+      <h2 class="row-label" id="apps-title"><span class="ink">apps</span><span>{live} live</span></h2>
       <div class="row-body cards"><ProjectList projects={projects} showLinks /></div>
     </section>
     <section class="row" aria-labelledby="elsewhere-title">
