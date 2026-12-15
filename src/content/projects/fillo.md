@@ -16,12 +16,12 @@ links:
     href: "https://apps.apple.com/app/id6809118943"
 ---
 
-Fillo tracks the running costs of owning a car. Log fuel-ups and charging sessions, record maintenance history, and attach receipts or documents to each vehicle.
+I built Fillo to track what a car actually costs to own. You can log fuel, charging sessions, and maintenance, and attach receipts or documents to each vehicle.
 
-## Reminders and exports
+## Reminders and records
 
-Service reminders work by date or odometer. Cost Ahead uses your saved records to estimate upcoming expenses. You can share selected history as a Vehicle Passport PDF, or keep your own copies with CSV exports and Fillo Backup.
+You can set service reminders by date or mileage, and see upcoming expenses estimated from your past entries. When you need to share or back up your records, you can export a Vehicle Passport PDF, a CSV file, or a full backup.
 
-## Offline storage
+## Private and offline
 
-Records and attachments stay on your device, and you choose when and where to export them. Fillo is a one-time paid download with no subscription.
+All records and attachments stay on your device with no account needed. You decide when and where to export them. Fillo is a one-time purchase with no subscription.

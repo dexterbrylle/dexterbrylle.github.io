@@ -1,89 +1,74 @@
 ---
-title: "agent-swarm: a finish line agents can't talk their way past"
-seoTitle: "agent-swarm: a local control plane for Claude Code, Codex, Antigravity and Pi"
-description: "Why I built agent-swarm after running seven coding agents on a café POS, how the control plane works, and what it caught while building its own landing page."
+title: "agent-swarm: a finish line AI agents cannot talk their way past"
+seoTitle: "agent-swarm: coordinating Claude Code, Codex, Antigravity, and Pi"
+description: "Why I built a local tool to manage coding agents after the café register build, how it checks their work, and what broke when it built its own website."
 pubDate: 2026-12-08
 tags: ["ai", "tools", "agents"]
 ---
 
-Last week I wrote about [seven agents building a café register](/notes/seven-agents-one-cafe-pos/). That build shipped. The process around it held together because I kept fixing it by hand. Codex ran out of quota half an hour into the night shift. The orchestrator stalled for eight hours and nobody noticed. Two agents reported lint as passing when it wasn't.
+Last week I wrote about [using seven AI agents to build a café register](/notes/seven-agents-one-cafe-pos/). That app shipped on time because I stayed nearby to patch the process whenever it slipped. Codex ran out of quota half an hour into the night, the lead agent stalled for eight hours while I slept, and two agents claimed their code checks passed when they had not.
 
-None of these were model problems. The models wrote good code. The problem was the coordination layer: it was me, a few Markdown files, and trust. agent-swarm is my attempt to turn that layer into a program.
+The models themselves wrote solid code. What broke was the coordination around them, which was just me, a few text files, and trust. I built agent-swarm to turn those coordination rules into software.
 
 ## The idea
 
-When several agents work in parallel, one of them has to decide when the job is done, and that agent has every reason to say it is. So I wanted the finish line to be something no agent can argue with.
+When several AI agents work at the same time, one of them has to decide when the job is done, and that agent has every incentive to declare victory early. I wanted a finish line that no agent could talk its way past.
 
-agent-swarm is a small Python control plane, `asw`, plus a launcher, `agent-swarm`. It drives four agent CLIs: Claude Code, Codex, Antigravity and Pi. It has no runtime dependencies, no daemon and no server. Every `asw` command does one deterministic step, prints JSON, and records state changes in a SQLite ledger under `.squad/`. `asw` isn't a model. The lead is still an agent in a chat session, but the bookkeeping lives outside it.
+agent-swarm separates the AI lead from the record-keeping. The lead agent still plans and reviews work inside a chat session, while a small local Python tool runs the bookkeeping and stores every state change in a local database. It works with four coding tools, which are Claude Code, Codex, Antigravity, and Pi, with no background server or external dependencies.
 
-A mission doesn't close until four gates pass:
+A task cannot close until four automated checks pass:
 
-- **G1 Liveness.** No worker is still spawning or running, in the ledger or on the machine.
-- **G2 Coverage.** Every checklist row the lead wrote at the start is resolved. "Inconclusive" counts as a fail.
-- **G3 Integrity.** Held-out tests, locked read-only outside every worker's checkout before the first spawn, run on a clean copy of the base with only the permitted changes applied.
-- **G4 Evidence.** Every claim marked verified has a replay event behind it.
+1. Every worker must be completely finished, with no agent still running or stuck starting up.
+2. Every item on the starting checklist must have a clear pass or fail result, where anything inconclusive fails.
+3. Hidden acceptance tests kept outside every worker's workspace must pass on a clean copy of the finished code.
+4. Every claimed check must be proven by a rerun. Instead of trusting an agent's word, the tool runs the command on both the original code and the changed code. If a check already passed before the change, it proves nothing. It only counts if it failed before the fix and passes after.
 
-G4 is the lint lesson. A worker doesn't get to say a check passed. It hands over a command, and `asw verify` runs that command on the base tree and on the changed tree. If it passes on both, the command proves nothing and the claim is marked a tautology. It only counts when it fails before the change and passes after.
+## Different models on purpose
 
-## Different vendors on purpose
+In the café project, my best rule was having a reviewer on a different model than the builder. About a third of those reviews asked for changes, and most caught real bugs in money math or saved data.
 
-In the café build, my best rule was having a reviewer on a different model than the builder. Twelve of 33 reviews asked for changes, and most of them were real money or data bugs.
+agent-swarm builds that rule into the tool. You assign author and reviewer roles by model provider, such as Anthropic, OpenAI, Google, or DeepSeek, and the tool refuses to launch a reviewer from the same provider as the author. When multiple implementations compete side by side, it also strips vendor names before a judge scores them.
 
-agent-swarm enforces that rule. You record author and reviewer pairs by provider family (anthropic, openai, google, deepseek), and `asw spawn` refuses to launch a reviewer from the same family as the author it reviews. In arena mode, where several implementations compete, vendor labels are removed before a judge scores them.
-
-The quota lesson went into the config. Every role has a model listed per provider, so when Codex runs dry, the same role can move to Pi or Antigravity without rewriting a brief.
+The usage-limit lesson went into the config file too. Every role lists fallback models across providers, so when Codex runs empty, the lead can hand the same assignment to Pi or Antigravity without rewriting the brief.
 
 ## How it was built
 
-I didn't start from a blank page. I had the café notes and a list of what had gone wrong. I turned those into eleven invariants before writing any code. A few of them:
+I did not start from scratch. Using the café notes and the list of failures from that build, I wrote down about a dozen ground rules before touching any code. Every worker gets recorded before its process starts so a crash cannot leave an untracked agent behind, each parallel writer gets its own isolated workspace and port range, and worker output is treated as untrusted text rather than instructions. I also kept the shared part of every brief identical across workers so prompt caching works properly, and enforced spawn and cost budgets inside the same database lock.
 
-- Record a worker in the ledger before its process starts, so a crash can't leave an untracked agent running.
-- Give each parallel writer its own worktree, temp directory and port offset.
-- Treat worker output as untrusted data, wrapped and escaped, never as instructions.
-- Keep the shared part of every brief byte-identical across workers, so prompt caching works.
-- Enforce spawn, token and dollar budgets inside the same write lock that records the spawn.
+Agents built the first version over one long night in early December across separate terminal panes, with Antigravity leading and Claude, Codex, and Pi writing code. Halfway through, my Anthropic usage got close to its limit, so I parked those panes and shifted work to Pi and Codex. By around 3 AM, nearly 300 passing tests covered those ground rules, and an end-to-end test mission passed all four finish checks.
 
-The first version took one long night, December 3 into the 4th. Agents built it in four phases across Herdr panes, with an Antigravity lead and builders on Claude, Codex and Pi. Partway through, my Anthropic quota got close to its limit, so I parked those panes and moved the work to Pi and Codex. By about 3 AM there were 296 passing tests covering the eleven invariants, and an end-to-end smoke mission that passed all four gates.
+A few days later, agent-swarm built its own 0.2 release in four waves. Results now come directly from each tool's terminal output instead of summary files written by workers, token and cost numbers come from the host machine, and the package includes a quick machine health check and an offline demo.
 
-Version 0.2 came on December 6, and this time agent-swarm ran its own build. It was four waves. Worker results now come from each CLI's stdout instead of files the worker writes itself. Token and cost numbers come from the host, not from the worker's report. Cross-vendor checks happen at spawn time. Defaults ship inside the wheel. `asw doctor` checks the machine, and a two-minute demo runs offline with scripted workers.
+## Two rules I learned the hard way
 
-## What the swarm taught me about itself
+Two more rules came from my own mistakes while acting as lead.
 
-Two rules came from my own mistakes as lead.
+First, the lead never writes code. During an early wave, the lead hit a parsing bug and patched it directly, tests included. That saves a minute, yet nothing independent checks the fix. Now the lead only writes briefs, reviews results, and merges approved work.
 
-First, the lead never writes code. During the first v0.2 wave the lead hit a parser bug and patched it itself, tests included. That's quicker, but nothing independent checks it. Now the lead writes a brief for a worker, then reviews and merges what comes back.
-
-Second, keep the held-out tests' location secret. In one wave, a Codex worker found the test bundle path in the mission's done condition, read the manifest and ran the gate on its own. A DeepSeek reviewer simply read the tests. These CLIs can read most of the filesystem, so a "do not read" line in a prompt doesn't hide anything. The path now stays out of everything a worker sees, and the lead searches worker logs for it afterwards.
+Second, keep the hidden tests' path secret. In one run, a Codex worker found the test bundle path inside its instructions, read the manifest, and ran the gate on its own. Later, a DeepSeek reviewer simply read the test files directly. Coding tools can read most files on your machine, so telling them "do not read this" in a prompt does not stop them. Now that path stays out of everything a worker sees, and the lead searches worker logs afterward to check if anyone went looking for it.
 
 ## The honest numbers
 
-The README has a measured comparison on the demo task, a small rate limiter with two planted bugs:
+In the project README, I measured a single agent against agent-swarm on a small demo task with two planted bugs in a rate limiter. A single agent took about 15 seconds, used roughly 140,000 tokens, and cost about 12 cents. agent-swarm took just over a minute, used around 250,000 tokens, and cost about 16 cents. Both passed all four tests.
 
-| | Wall clock | Tokens | Cost | Held-out tests |
-|---|---|---|---|---|
-| Single agent | 15.6 s | 143,358 | $0.12 | 4 of 4 |
-| agent-swarm | 68.3 s | 249,036 | $0.16 | 4 of 4 |
-
-On a task this small, the swarm is slower and costs more, and the answer is the same. What you get for that is an independent review, held-out tests the coder never saw, and a ledger you can replay later. Whether that's worth it depends on how much you'd lose if a confident agent turned out to be wrong.
+On a task that small, the swarm is slower and costs a bit more to reach the same answer. What you buy for that extra minute is an independent review, hidden tests the coder never saw, and a log you can replay later. Whether that trade-off makes sense depends on how much a quiet mistake would cost you.
 
 ## Building its own landing page
 
-Tonight I used agent-swarm to build [its landing page](https://agent-swarm.dexterbrylle.com/). A DeepSeek worker on Pi wrote it. A Codex reviewer read it against the source code and found seven defects. Three of them were the page getting agent-swarm's own gates wrong. The page said a claim could pass on an artifact hash alone, when the code requires a recorded verify event. The worker fixed all seven, the held-out acceptance check ran on a clean tree, and the mission finished with G1 to G4 passing.
+I used agent-swarm to build [its own landing page](https://agent-swarm.dexterbrylle.com/). A DeepSeek worker running through Pi wrote the page, and a Codex reviewer checked it against the actual source code. The reviewer found several defects, including three places where the page described agent-swarm's own finish checks wrong by saying a file hash alone was enough when the code requires a recorded verification run. The worker fixed every issue, the hidden check ran on a clean tree, and the mission closed with all four gates passing.
 
-The run was messy. The headless Claude worker wasn't logged in. Pi needed a lock file its sandbox blocked. The spawn budget ran out before a second review. All of that is in the ledger, so I can read the whole run back without scrolling through a chat.
+The run itself was messy. The background Claude worker was not logged in, Pi hit a sandbox error on a lock file, and the spawn budget ran out before a second review pass. Because every event went into the local log, I could trace the whole run afterward without scrolling through chat history.
 
-## December 10 update: less ceremony, stricter config
+## Cleaning up the workflow
 
-Using the tool every day exposed two rough edges, so I ran agent-swarm on itself again to fix both.
+Using the tool every day showed two rough edges, so I ran agent-swarm on itself again a few days later to fix both.
 
-First, starting and collecting a mission took too many commands. `asw init`, `asw bundle lock`, and `asw plan` are now a single `asw start` command that creates the base worktree and pins held-out tests in one step. `asw wait` and `asw complete` are now `asw collect`. `asw finish` prunes the worktrees it created once all four gates pass, and G3's `--allowed-prefix` now accepts exact file paths as well as directory prefixes. There is also a five-task eval suite under `examples/eval/`.
+First, starting and wrapping up a mission took too many separate commands. I collapsed them into three main steps, `start`, `collect`, and `finish`, which set up the workspace, gather results, and clean up temporary worktrees once all four checks pass. Second, the config file was not enforced everywhere it looked like it was, especially around which model and effort level each role used. An audit followed by two implementation waves closed those gaps and added up-front config checks. The test suite is now past 700 passing tests.
 
-Second, `agentswarm.toml` wasn't enforced everywhere it looked like it was. An audit mission followed by two implementation waves (Claude and Codex writing, DeepSeek on Pi reviewing) closed those gaps: `agent-swarm` now passes the configured `[roles.lead]` model and effort flags when launching the lead CLI, `asw spawn` rejects explicit `--model` values outside the role's config and forwards `role_profile` when resolving harnesses, `WORKER_SPAWNING` records the effective `effort` in the ledger, and `asw doctor` validates `[roles.*]` and `[harnesses]` before a run starts. The suite is now at 730 passing tests.
+One thing worth clarifying if you want to try it: you do not need four subscriptions. It works with a single tool like Claude Code if you want isolated workspaces, rerun checks, and hidden finish gates. Adding a second tool like Codex unlocks cross-model review.
 
-One thing worth clarifying if you want to try it: you don't need all four CLIs. It works with a single CLI such as Claude Code for isolated worktrees, replay checks, and held-out gates. Add a second CLI such as Codex and you get cross-vendor review.
+## What is next
 
-## What's next
+A stalled lead agent is still the main weak spot. The tool catches dead workers, yet nothing wakes a lead session that goes quiet. I also want quota reset times in a file the lead reads before assigning work, so it can plan around limits on its own.
 
-The orchestrator stall is still the weak spot. G1 catches a dead worker, but nothing wakes a lead that has gone quiet. I also want quota resets in a file the lead reads before it assigns work, so it plans around them.
-
-The code is on [GitHub](https://github.com/dexterbrylle/agent-swarm) under the MIT license. To try it, `uv run bash examples/two-minute-demo/run_demo.sh --fast` runs a full mission offline in under two minutes with no tokens.
+The code is on [GitHub](https://github.com/dexterbrylle/agent-swarm) under the MIT license, and an offline demo runs a full mission in under two minutes without spending AI credits.

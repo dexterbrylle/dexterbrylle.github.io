@@ -16,12 +16,12 @@ links:
     href: "https://tryeave.app/"
 ---
 
-Eave puts a note or checklist directly on your iPhone Lock Screen. Tick off an item or clear the pin when you finish. The note stays saved so you can reuse it later.
+I built Eave for quick notes and checklists you do not want to forget. You can pin a note straight to your iPhone Lock Screen, check items off, and clear the pin when you finish while keeping the note saved for later.
 
 ## Ways to pin a note
 
-Schedule a pin for later, keep notes visible with Home Screen widgets, or pin one through Siri and Control Center. You can customize the paper style, font, and cat illustration.
+You can schedule a note to appear later, keep it visible with Home Screen widgets, or pin one using Siri and Control Center. You can also customize the paper style, font, and cat illustration.
 
-## Stored on your device
+## Private and offline
 
-Your notes stay on your phone with no account required. Eave is available on the App Store, and the website includes an interactive preview.
+Your notes stay on your phone with no account needed. Eave is on the App Store, and you can try an interactive preview on the website.

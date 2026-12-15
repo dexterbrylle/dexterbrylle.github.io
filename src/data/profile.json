@@ -1,39 +1,39 @@
 {
   "title": "Profile",
-  "description": "Dexter Brylle Matos is a software and security engineer working in site reliability, observability, multi-cloud infrastructure, and secure releases.",
+  "description": "Dexter Brylle Matos is a software and security engineer with over 13 years of experience in backend systems, cloud infrastructure, and reliability.",
   "headline": "Software and security engineer in site reliability.",
-  "summary": "Over 13 years in backend software and infrastructure. I focus on observability, release safety, and fewer on-call pages.",
+  "summary": "Over 13 years in backend software and cloud infrastructure. I focus on clear monitoring, safe releases, and fewer late-night outages.",
   "facts": [
-    { "label": "now", "value": "SRE, banking and finance" },
+    { "label": "now", "value": "Site reliability, banking and finance" },
     { "label": "clouds", "value": "GCP, Azure, AWS" },
     { "label": "based in", "value": "Philippines" },
-    { "label": "open to", "value": "SRE, infra, security" }
+    { "label": "open to", "value": "Reliability, cloud, security" }
   ],
   "experience": [
     {
       "when": "now",
       "role": "Site Reliability Engineer",
       "where": "Banking and finance",
-      "detail": "I manage observability as code with Dynatrace Monaco, build AI-assisted release verification tools, and provision infrastructure with Terraform across GCP, Azure, and AWS. I also act as security liaison for production releases."
+      "detail": "I set up system monitoring with Dynatrace, build AI-assisted release checks, and manage cloud infrastructure with Terraform across GCP, Azure, and AWS. I also review production releases for security."
     },
     {
       "when": "before",
       "role": "Technical Lead, Senior Backend Engineer",
       "where": "Consumer fitness apps",
-      "detail": "Cut production incidents by 95%, moved deployments to blue-green, and ran SAST and DAST scanning."
+      "detail": "Cut production incidents by 95%, moved releases to zero-downtime deployments, and set up automated security scanning."
     },
     {
       "when": "earlier",
       "role": "Full-stack and backend engineer",
       "where": "Startups and global enterprises",
-      "detail": "Built full-stack applications, internal tools, and automation across startup and enterprise teams."
+      "detail": "Built web applications, internal tools, and automation across startup and enterprise teams."
     }
   ],
   "tools": [
     { "area": "Cloud", "items": "GCP, Azure, AWS, Kubernetes, Docker, Terraform" },
-    { "area": "Observability", "items": "Dynatrace, Grafana, Prometheus, Datadog, New Relic" },
-    { "area": "Code", "items": "TypeScript/Node.js, Go, Python" },
+    { "area": "Monitoring", "items": "Dynatrace, Grafana, Prometheus, Datadog, New Relic" },
+    { "area": "Code", "items": "TypeScript, Node.js, Go, Python" },
     { "area": "Security", "items": "Snyk, SonarQube, Burp Suite, Vault, threat modeling" }
   ],
-  "contactText": "Open to site reliability, cloud infrastructure, and security architecture roles."
+  "contactText": "Open to roles in site reliability, cloud infrastructure, and security."
 }

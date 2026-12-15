@@ -1,7 +1,7 @@
 ---
 title: "Tada"
-seoTitle: "Tada: a macOS menu bar app for AI coding quotas"
-description: "Watch 5-hour and weekly quotas for Claude, Codex and Antigravity, plus your prepaid DeepSeek balance, from the macOS menu bar."
+seoTitle: "Tada: a macOS menu bar app for AI coding limits"
+description: "Check 5-hour and weekly usage limits for Claude, Codex, and Antigravity, plus your prepaid DeepSeek balance, from the macOS menu bar."
 status: "Experiment"
 order: 4
 tags: ["macOS", "Menu bar", "Rust"]
@@ -12,12 +12,12 @@ preview:
 links: []
 ---
 
-Tada is a macOS menu bar app written in Rust with `objc2` and AppKit. It shows remaining 5-hour and weekly quotas for Claude, Codex and Antigravity alongside the prepaid DeepSeek balance used through Pi. It only shows the ones it finds set up on your Mac, so you don't need all four.
+Tada is a lightweight macOS menu bar app built in Rust. It shows how much usage you have left for Claude, Codex, and Antigravity, along with your prepaid DeepSeek balance. It only shows the tools it finds installed on your Mac, so you do not need all four.
 
-## How it reads quotas
+## How it checks usage
 
-Tada runs each tool's own CLI (`claude -p "/usage"`, `codex app-server`, `agy usage --json`) one at a time and calls DeepSeek's balance endpoint through `curl` without using model tokens. It never reads or sends vendor tokens for Claude, Codex or Antigravity, and if a read fails it keeps the last good numbers dimmed with their timestamp.
+Tada runs each tool's built-in usage check one at a time, and fetches your DeepSeek balance directly without spending AI credits. It never reads or transmits your Claude, Codex, or Antigravity login credentials. If a check fails, it keeps the last good numbers dimmed with their timestamp.
 
 ## Built with agent-swarm
 
-Agents built Tada overnight using [agent-swarm](/notes/agent-swarm/), then made five fixes that afternoon, including finding CLIs installed through a Node version manager. It has 324 passing tests, including acceptance tests locked away from the agents writing the code. The code is private with no download; read [how it was built](/notes/tada/).
+AI agents built Tada overnight using [agent-swarm](/notes/agent-swarm/), followed by a short afternoon pass to fix a few setup edge cases. More than 300 tests back the app, including hidden acceptance tests that the coding agents could not see. The source code is private with no public download. Read [how it was built](/notes/tada/).

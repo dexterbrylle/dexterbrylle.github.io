@@ -6,6 +6,6 @@ pubDate: 2026-05-07
 tags: ["personal", "software"]
 ---
 
-I use this site to keep notes on software, infrastructure, security, and projects I build.
+I use this site as a notebook for software, reliability, security, and the small tools I build on the side.
 
-Every post is a plain Markdown file with a date and a few tags.
+Each note is a plain text file with a date and a few tags, so publishing stays simple and out of the way.

@@ -1,7 +1,7 @@
 ---
 title: "agent-swarm"
-seoTitle: "agent-swarm: a local control plane for coding agents"
-description: "Run Claude Code, Codex, Antigravity, and Pi in parallel, with cross-vendor review and four finish gates."
+seoTitle: "agent-swarm: a local tool for coordinating coding agents"
+description: "Run AI coding tools side by side with independent review and automatic checks before anything finishes."
 status: "Experiment"
 order: 3
 tags: ["CLI", "Agents", "Open source"]
@@ -12,12 +12,12 @@ links:
     href: "https://github.com/dexterbrylle/agent-swarm"
 ---
 
-agent-swarm coordinates parallel coding, investigation, and review missions across four agent CLIs: Claude Code, Codex, Antigravity, and Pi. Workers run in isolated git worktrees, `agentswarm.toml` enforces the model and effort for each role, and every claimed check is rerun on the base and changed trees before it counts. It works with a single CLI such as Claude Code, and adds cross-vendor review as soon as you have two CLIs such as Claude Code and Codex.
+agent-swarm lets AI coding assistants work side by side without marking their own homework. It supports Claude Code, Codex, Antigravity, and Pi. Each assistant works in its own isolated copy of the code, a config file assigns which model handles each role, and a different AI model reviews the work before anything gets merged. It works with a single tool like Claude Code, and adding a second tool turns on cross-model review.
 
-## Four finish gates
+## Automatic finish checks
 
-A mission closes only when no worker is still running, every checklist row is resolved, held-out tests pass on a clean merged tree, and every verified claim has replay evidence behind it.
+A task closes only when four checks pass. Every worker must finish running, every item on the starting checklist must have a clear result, hidden tests that the coders never saw must pass on a clean copy of the code, and any passing test or lint claim must be re-run before and after the change.
 
-## Local and dependency-free
+## Simple local setup
 
-The `asw` control plane uses only the Python standard library and a SQLite WAL ledger, with no daemon or server and 730 tests covering eleven invariants. It is MIT licensed, and an offline two-minute demo runs a full mission without using tokens. Read [how it was built](/notes/agent-swarm/).
+The tool runs locally using standard Python and a local database, with no background server or extra dependencies. More than 700 automated tests check its core rules, and you can run a two-minute offline demo without spending AI credits. It is open source under the MIT license. Read [how it was built](/notes/agent-swarm/).

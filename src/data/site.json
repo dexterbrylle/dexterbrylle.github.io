@@ -2,13 +2,13 @@
   "site": {
     "name": "Dexter Brylle",
     "domain": "dexterbrylle.com",
-    "statement": "I work on site reliability, cloud infrastructure, and security, and build small iOS apps on the side.",
+    "statement": "I work on site reliability, cloud infrastructure, and security, and build small iOS and macOS apps on the side.",
     "email": "hi@dexterbrylle.com",
     "fullName": "Dexter Brylle Matos",
     "givenName": "Dexter Brylle",
     "familyName": "Matos",
     "jobTitle": "Site Reliability Engineer",
-    "description": "I work on site reliability, cloud infrastructure, and security, and build small iOS apps on the side."
+    "description": "I work on site reliability, cloud infrastructure, and security, and build small iOS and macOS apps on the side."
   },
   "nav": [
     {
@@ -58,22 +58,22 @@
   },
   "home": {
     "title": "Dexter Brylle | Software and security engineer",
-    "description": "Dexter Brylle is a software and security engineer working in site reliability, building iOS apps like Fillo and Eave, and writing technical notes.",
+    "description": "Dexter Brylle is a software and security engineer who keeps cloud systems reliable, builds apps like Fillo and Eave, and writes plain notes on what he builds.",
     "allNotesLabel": "All notes",
     "contactLabel": "Contact Dexter Brylle",
     "location": "Philippines",
     "headline": "I keep systems reliable and build small tools on the side.",
-    "intro": "I work in site reliability, backend engineering, and security. Outside work, I build iOS apps and run a small homelab.",
-    "preferenceLine": "I prefer simple setups with few moving parts that do not page me at night.",
-    "availability": "Open to roles in site reliability, cloud infrastructure, and security architecture.",
+    "intro": "I work in site reliability, backend software, and security. Outside work, I build apps for iPhone and Mac and tinker with a small home server.",
+    "preferenceLine": "I prefer simple systems with fewer moving parts that do not wake me up at night.",
+    "availability": "Open to roles in site reliability, cloud infrastructure, and security.",
     "buildingLabel": "building",
-    "buildingNote": "ios apps",
+    "buildingNote": "apps and tools",
     "notesLabel": "notes",
     "helloTitle": "Get in touch."
   },
   "notes": {
     "title": "Notes",
-    "description": "Working notes on software, reliability, security, and hardware."
+    "description": "Notes on building software, keeping systems reliable, security, and hardware."
   },
   "labels": {
     "navigation": "Main navigation",

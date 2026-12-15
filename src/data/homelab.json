@@ -1,17 +1,17 @@
 {
   "title": "Homelab",
-  "description": "Self-hosted infrastructure experiments on Proxmox and Tailscale. Service inventory and live status checks are not published yet.",
-  "summary": "Self-hosted infrastructure experiments on Proxmox and Tailscale.",
+  "description": "A small home server setup running on Proxmox and Tailscale. The service list and live status checks are not published yet.",
+  "summary": "A small home server setup running on Proxmox and Tailscale.",
   "tools": [
     "proxmox",
     "tailscale"
   ],
   "telemetry": {
-    "label": "Live telemetry",
+    "label": "Live status",
     "state": "Not connected",
     "description": "Live status checks are not connected yet."
   },
-  "inventoryTitle": "Inventory",
+  "inventoryTitle": "Services",
   "emptyState": {
     "title": "No services listed yet.",
     "description": "I have not published the service list or connected live status checks yet. I will add them here once the setup is documented.",

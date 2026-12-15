@@ -6,8 +6,8 @@ pubDate: 2026-05-09
 tags: ["software", "philosophy"]
 ---
 
-Most software grows until it tries to handle every possible use case. The settings menu gets longer every release, and eventually a simple task needs a manual.
+Most software keeps growing until it tries to handle every possible edge case. Settings menus get longer with every update, and soon a simple job feels like it needs a manual.
 
-I prefer tools that solve one problem and stop there. When a tool has a narrow scope, you can open it and figure out how it works in a minute without reading docs first.
+I prefer tools that solve one problem well and stop there. When an app stays focused, you can open it and understand how it works in a minute without reading instructions first.
 
-That is the bar I aim for in the apps and scripts I build.
+That is the standard I try to hold for the apps and small scripts I build.

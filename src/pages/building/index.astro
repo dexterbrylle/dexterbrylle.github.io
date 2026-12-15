@@ -7,7 +7,7 @@ import { building, site } from "../../data/site.json";
 const projects = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
 const live = projects.filter((project) => project.data.status === "Live").length;
 ---
-<BaseLayout title={`Building: apps and tools | ${site.name}`} description="Apps and tools by Dexter Brylle: Fillo and Eave for iPhone, agent-swarm for coding agents, and Tada for AI quotas in the macOS menu bar.">
+<BaseLayout title={`Building: apps and tools | ${site.name}`} description="Apps and tools by Dexter Brylle: Fillo and Eave for iPhone, agent-swarm for coding agents, and Tada for AI usage limits on macOS.">
   <div class="wrap">
     <header class="row page-head">
       <div class="row-label">{building.title.toLowerCase()}</div>
