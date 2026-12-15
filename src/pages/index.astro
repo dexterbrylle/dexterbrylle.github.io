@@ -8,7 +8,7 @@ import { site, home } from "../data/site.json";
 
 const allPosts = (await getCollection("blog", ({ data }) => !data.unlisted)).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 const posts = allPosts.slice(0, 4);
-const projects = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
+const projects = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order).slice(0, 4);
 ---
 <BaseLayout title={home.title} description={home.description}>
   <section class="band" aria-labelledby="hero-title">

@@ -3,7 +3,7 @@ title: "agent-swarm"
 seoTitle: "agent-swarm: a local tool for coordinating coding agents"
 description: "Run AI coding tools side by side with independent review and automatic checks before anything finishes."
 status: "Experiment"
-order: 3
+order: 5
 tags: ["CLI", "Agents", "Open source"]
 links:
   - label: "Visit agent-swarm.dexterbrylle.com"

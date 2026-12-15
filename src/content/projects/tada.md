@@ -3,7 +3,7 @@ title: "Tada"
 seoTitle: "Tada: a macOS menu bar app for AI coding limits"
 description: "Check 5-hour and weekly usage limits for Claude, Codex, and Antigravity, plus your prepaid DeepSeek balance, from the macOS menu bar."
 status: "Experiment"
-order: 4
+order: 3
 tags: ["macOS", "Menu bar", "Rust"]
 icon: "/images/projects/tada-icon.webp"
 preview:
