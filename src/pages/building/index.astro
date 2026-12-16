@@ -1,13 +1,13 @@
 ---
-import { getCollection } from "astro:content";
+import { getListedProjects } from "../../lib/projects";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ProjectList from "../../components/ProjectList.astro";
 import Arrow from "../../components/Arrow.astro";
 import { building, site } from "../../data/site.json";
-const projects = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
+const projects = await getListedProjects();
 const live = projects.filter((project) => project.data.status === "Live").length;
 ---
-<BaseLayout title={`Building: apps and tools | ${site.name}`} description="Apps and tools by Dexter Brylle: Fillo and Eave for iPhone, Tada and Harong for Mac, and agent-swarm for coding agents.">
+<BaseLayout title={`Building: apps and tools | ${site.name}`} description="Apps and tools by Dexter Brylle: Fillo and Eave for iPhone, agent-swarm for parallel coding, and Tada for Mac.">
   <div class="wrap">
     <header class="row page-head">
       <div class="row-label">{building.title.toLowerCase()}</div>

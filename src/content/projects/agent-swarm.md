@@ -1,10 +1,14 @@
 ---
 title: "agent-swarm"
 seoTitle: "agent-swarm: a local tool for coordinating coding agents"
-description: "Run AI coding tools side by side with independent review and automatic checks before anything finishes."
+description: "Run coding agents in parallel on one repository, with separate Git worktrees and four checks before a task closes."
 status: "Experiment"
-order: 5
+order: 3
 tags: ["CLI", "Agents", "Open source"]
+icon: "/images/projects/agent-swarm-icon.webp"
+preview:
+  src: "/images/projects/agent-swarm.webp"
+  alt: "A folded bee between streams of colored dots above the words “agent-swarm. One repo. Multiple agents.”"
 links:
   - label: "Visit agent-swarm.dexterbrylle.com"
     href: "https://agent-swarm.dexterbrylle.com/"
@@ -12,12 +16,16 @@ links:
     href: "https://github.com/dexterbrylle/agent-swarm"
 ---
 
-agent-swarm lets AI coding assistants work side by side without marking their own homework. It supports Claude Code, Codex, Antigravity, and Pi. Each assistant works in its own isolated copy of the code, a config file assigns which model handles each role, and a different AI model reviews the work before anything gets merged. It works with a single tool like Claude Code, and adding a second tool turns on cross-model review.
+I built agent-swarm to coordinate Claude Code, Codex, Antigravity, and Pi from the terminal. Each agent that edits code gets its own branch and Git worktree. You can start with one tool or bring in a second provider to review the changes.
 
-## Automatic finish checks
+## How it checks a fix
 
-A task closes only when four checks pass. Every worker must finish running, every item on the starting checklist must have a clear result, hidden tests that the coders never saw must pass on a clean copy of the code, and any passing test or lint claim must be re-run before and after the change.
+For a bug fix, agent-swarm runs the same test twice. It needs to fail on the original code and pass on the worker’s branch. That way, a test that was already passing can’t count as evidence of a fix.
 
-## Simple local setup
+After you merge the changes, `asw finish` checks that all workers have stopped, the checklist is complete, the locked tests pass on a clean copy, and every verified claim has evidence.
 
-The tool runs locally using standard Python and a local database, with no background server or extra dependencies. More than 700 automated tests check its core rules, and you can run a two-minute offline demo without spending AI credits. It is open source under the MIT license. Read [how it was built](/notes/agent-swarm/).
+## Try it locally
+
+The CLI uses Python’s standard library and stores mission history in SQLite. The [offline demo](https://agent-swarm.dexterbrylle.com/#install) runs with scripted workers, so you can try it without spending AI credits.
+
+The project is open source under the MIT license. Read [how I built it](/notes/agent-swarm/).

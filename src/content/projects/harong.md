@@ -3,7 +3,8 @@ title: "Harong"
 seoTitle: "Harong: Shared bills, cards, and debt payoff on macOS"
 description: "A free, open-source Mac app for two people to track shared bills, reconcile card statements, and plan debt payments."
 status: "Live"
-order: 4
+order: 5
+hideFromLists: true
 tags: ["macOS", "Bills", "Open source"]
 icon: "/images/projects/harong-icon.webp"
 preview:
