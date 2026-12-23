@@ -362,7 +362,11 @@ a:not(.card-media):not(.site-mark):hover {
 .prose li::marker { color: var(--muted); }
 .prose blockquote { padding: 2px 0 2px 20px; border-left: 2px solid var(--ink); color: var(--ink); font-size: 1.06rem; }
 .prose hr { border: 0; border-top: 1px solid var(--line); margin-block: 40px; }
-.prose img { border-radius: 6px; border: 1px solid var(--line); }
+.prose img, .prose video { border-radius: 6px; border: 1px solid var(--line); }
+.prose figure img, .prose video { display: block; width: 100%; height: auto; }
+.prose figcaption { margin-top: 8px; font-size: 0.88rem; line-height: 1.5; color: var(--muted); }
+.prose .narrow { max-width: 360px; }
+.prose .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .prose :not(pre) > code {
   font-family: var(--mono); font-size: 0.86em; padding: 1px 5px;
   background: var(--surface); border: 1px solid var(--line); border-radius: 4px;
