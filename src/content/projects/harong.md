@@ -9,7 +9,7 @@ tags: ["macOS", "Bills", "Open source"]
 icon: "/images/projects/harong-icon.webp"
 preview:
   src: "/images/projects/harong.webp"
-  alt: "Harong’s homepage shows the headline “Household finances, under one roof” above a ledger with Alex and Sam’s remaining bills."
+  alt: "Harong's homepage shows the headline 'Household finances, under one roof' above a ledger with Alex and Sam's remaining bills."
 links:
   - label: "Visit harong.dexterbrylle.com"
     href: "https://harong.dexterbrylle.com/"
@@ -17,7 +17,7 @@ links:
     href: "https://github.com/dexterbrylle/harong-macOS"
 ---
 
-The monthly ledger shows what’s left to pay and how much each person owes. One person can manage the bills on a Mac while both get reminders by email or Telegram.
+The monthly ledger shows what's left to pay and how much each person owes. One person can manage the bills on a Mac while both get reminders by email or Telegram.
 
 ## Bills, statements, and payoff plans
 
@@ -27,6 +27,6 @@ Set a monthly budget and compare two ways to pay down debt. Harong shows how sta
 
 ## Private and local
 
-Harong keeps your ledger in one file on your Mac. You don’t need an account or a bank login. Email, Telegram, and the AI assistant are optional.
+Harong keeps your ledger in one file on your Mac. You don't need an account or a bank login. Email, Telegram, and the AI assistant are optional.
 
 Harong runs on macOS 15 or later and is available under the MIT license.

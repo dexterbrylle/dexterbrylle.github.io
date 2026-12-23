@@ -8,7 +8,7 @@ tags: ["CLI", "Agents", "Open source"]
 icon: "/images/projects/agent-swarm-icon.webp"
 preview:
   src: "/images/projects/agent-swarm.webp"
-  alt: "A folded bee between streams of colored dots above the words “agent-swarm. One repo. Multiple agents.”"
+  alt: "A folded bee between streams of colored dots above the words 'agent-swarm. One repo. Multiple agents.'"
 links:
   - label: "Visit agent-swarm.dexterbrylle.com"
     href: "https://agent-swarm.dexterbrylle.com/"
@@ -20,12 +20,12 @@ I built agent-swarm to coordinate Claude Code, Codex, Antigravity, and Pi from t
 
 ## How it checks a fix
 
-For a bug fix, agent-swarm runs the same test twice. It needs to fail on the original code and pass on the worker’s branch. That way, a test that was already passing can’t count as evidence of a fix.
+For a bug fix, agent-swarm runs the same test twice. It needs to fail on the original code and pass on the worker's branch. That way, a test that was already passing can't count as evidence of a fix.
 
 After you merge the changes, `asw finish` checks that all workers have stopped, the checklist is complete, the locked tests pass on a clean copy, and every verified claim has evidence.
 
 ## Try it locally
 
-The CLI uses Python’s standard library and stores mission history in SQLite. The [offline demo](https://agent-swarm.dexterbrylle.com/#install) runs with scripted workers, so you can try it without spending AI credits.
+The CLI uses Python's standard library and stores mission history in SQLite. The [offline demo](https://agent-swarm.dexterbrylle.com/#install) runs with scripted workers, so you can try it without spending AI credits.
 
 The project is open source under the MIT license. Read [how I built it](/notes/agent-swarm/).

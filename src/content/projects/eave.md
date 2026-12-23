@@ -16,11 +16,11 @@ links:
     href: "https://tryeave.app/"
 ---
 
-I built Eave for quick notes and checklists you do not want to forget. You can pin a note straight to your iPhone Lock Screen, check items off, and clear the pin when you finish while keeping the note saved for later.
+I built Eave for quick notes and checklists you don't want to forget. You can pin a note straight to your iPhone Lock Screen, check items off, and clear the pin when you finish while keeping the note saved for later.
 
 ## Ways to pin a note
 
-You can schedule a note to appear later, keep it visible with Home Screen widgets, or pin one using Siri and Control Center. You can also customize the paper style, font, and cat illustration.
+Schedule a note to appear later, keep it visible with Home Screen widgets, or pin one from Siri and Control Center. Paper style, font, and the cat illustration are customizable too.
 
 ## Private and offline
 

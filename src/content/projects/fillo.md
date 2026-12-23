@@ -16,11 +16,11 @@ links:
     href: "https://apps.apple.com/app/id6809118943"
 ---
 
-I built Fillo to track what a car actually costs to own. You can log fuel, charging sessions, and maintenance, and attach receipts or documents to each vehicle.
+I built Fillo to track what a car actually costs to own. Log fuel, charging sessions, and maintenance, and attach receipts or documents to each vehicle.
 
 ## Reminders and records
 
-You can set service reminders by date or mileage, and see upcoming expenses estimated from your past entries. When you need to share or back up your records, you can export a Vehicle Passport PDF, a CSV file, or a full backup.
+Set service reminders by date or mileage, and see upcoming expenses estimated from your past entries. When you need to share or back up your records, export a Vehicle Passport PDF, a CSV file, or a full backup.
 
 ## Private and offline
 

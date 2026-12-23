@@ -28,13 +28,13 @@ Data refreshes every 15 minutes, when the menu opens with readings over a minute
 
 I started with a written spec, a design note, and an HTML mockup, split into two missions: the working core first, then the colors and folding menu. The first commit landed around 10 PM, I went to sleep during the second mission, and the finished version was committed before 5 AM. My Mac slept for about three hours overnight, which nobody had planned for, and the build resumed when it woke.
 
-I did not write any of the app code. Claude led without touching code or tests, Codex wrote the menu and icon, Pi on DeepSeek wrote the parsers and packaging, another Claude model wrote hidden acceptance tests kept away from the builders, and Antigravity reviewed everything. By morning, over 300 tests passed.
+I didn't write any of the app code. Claude led without touching code or tests, Codex wrote the menu and icon, Pi on DeepSeek wrote the parsers and packaging, another Claude model wrote hidden acceptance tests kept away from the builders, and Antigravity reviewed everything. By morning, over 300 tests passed.
 
 ## What went wrong
 
 Antigravity's reviews flagged several issues across both missions, including two serious ones.
 
-The worst catch was around `curl`. Tada passed the DeepSeek key to `curl` through standard input so it would not appear in the system process list, yet `curl` still reads a user's personal config file by default. A trace, proxy, or extra URL setting in that file could have written the key to disk or sent it to another host. Telling `curl` to ignore local config files, require HTTPS, and block redirects fixed that hole before the app shipped, and no key ever leaked.
+The worst catch was around `curl`. Tada passed the DeepSeek key to `curl` through standard input so it wouldn't appear in the system process list, but `curl` still reads a user's personal config file by default. A trace, proxy, or extra URL setting in that file could have written the key to disk or sent it to another host. Telling `curl` to ignore local config files, require HTTPS, and block redirects fixed that hole before the app shipped, and no key ever leaked.
 
 The same review also caught reset times that would have been an hour off around daylight saving changes.
 
@@ -46,9 +46,9 @@ Memory also crept past my 20 MB limit after half an hour because macOS kept half
 
 That afternoon I ran a smaller mission for five fixes I had listed, with Codex and Pi writing the code and Antigravity reviewing it.
 
-The trickiest bug involved tools installed through a Node version manager. A Mac menu bar app does not inherit your terminal's `PATH`, so Tada builds its own short list of folders. When a tool was a symlink, jumping straight to the final target file missed the `node` binary sitting next to the intermediate link inside `node_modules`. Walking symlinks one step at a time solved it.
+The trickiest bug involved tools installed through a Node version manager. A Mac menu bar app doesn't inherit your terminal's `PATH`, so Tada builds its own short list of folders. When a tool was a symlink, jumping straight to the final target file missed the `node` binary sitting next to the intermediate link inside `node_modules`. Walking symlinks one step at a time solved it.
 
-I also updated Tada to check `bash` or `fish` when one of those is your login shell instead of only asking `zsh`, though I do not have `fish` installed to test beyond the command text. Tada also stopped rebuilding the menu while it sits closed, dropped an old working name from its request header, and cleared a small compiler warning.
+I also updated Tada to check `bash` or `fish` when one of those is your login shell instead of only asking `zsh`, though I don't have `fish` installed to test beyond the command text. Tada also stopped rebuilding the menu while it sits closed, dropped an old working name from its request header, and cleared a small compiler warning.
 
 Antigravity left one minor note open: extra search folders go at the end of `PATH` as my spec requested, so a Homebrew-installed `node` still takes priority over one next to the tool. The test suite is now over 320 passing tests, and I tested offline behavior by hand.
 
@@ -56,12 +56,12 @@ Antigravity left one minor note open: extra search folders go at the end of `PAT
 
 On the overnight build installed on my Mac, memory stayed under 20 MB after an hour and hovered around 20 MB after six hours. Idle processor time over an hour was under a second, the compiled app is under 1 MB, and clicking the icon opens the menu in roughly 60 to 70 milliseconds. That misses my 50-millisecond goal slightly, though a bare native menu on the same Mac already takes around 50 milliseconds, so there is little room left to gain.
 
-## What is still open
+## What's still open
 
-- I stopped the long memory check after six hours, so I do not have a 24-hour reading yet.
-- I have only tested the app on my own Mac, even though it is built for recent Apple silicon versions of macOS.
-- Open at login registers with macOS, though I have not rebooted to watch it launch, and the app sits on an external drive that may not mount early enough at startup.
-- Claude's numbers are parsed from plain text output, so a wording change from Anthropic will break that check. By design, it will show a failed read rather than a wrong number.
-- I have not seen what these tools print for direct API-key accounts, so that case is untested.
+- I stopped the long memory check after six hours, so I don't have a 24-hour reading yet.
+- I've only tested the app on my own Mac, even though it's built for recent Apple silicon versions of macOS.
+- Open at login registers with macOS, though I haven't rebooted to watch it launch, and the app sits on an external drive that may not mount early enough at startup.
+- Claude's numbers are parsed from plain text output, so a wording change from Anthropic will break that check. By design, it'll show a failed read rather than a wrong number.
+- I haven't seen what these tools print for direct API-key accounts, so that case is untested.
 
-The code is private and there is no public download.
+The code is private and there's no public download.

@@ -12,7 +12,7 @@ preview:
 links: []
 ---
 
-Tada is a lightweight macOS menu bar app built in Rust. It shows how much usage you have left for Claude, Codex, and Antigravity, along with your prepaid DeepSeek balance. It only shows the tools it finds installed on your Mac, so you do not need all four.
+Tada is a lightweight macOS menu bar app built in Rust. It shows how much usage you have left for Claude, Codex, and Antigravity, along with your prepaid DeepSeek balance. It only shows the tools it finds installed on your Mac, so you don't need all four.
 
 ## How it checks usage
 
@@ -20,4 +20,4 @@ Tada runs each tool's built-in usage check one at a time, and fetches your DeepS
 
 ## Built with agent-swarm
 
-AI agents built Tada overnight using [agent-swarm](/notes/agent-swarm/), followed by a short afternoon pass to fix a few setup edge cases. More than 300 tests back the app, including hidden acceptance tests that the coding agents could not see. The source code is private with no public download. Read [how it was built](/notes/tada/).
+AI agents built Tada overnight using [agent-swarm](/notes/agent-swarm/), followed by a short afternoon pass to fix a few setup edge cases. More than 300 tests back the app, including hidden acceptance tests that the coding agents couldn't see. The source code is private with no public download. Read [how it was built](/notes/tada/).
